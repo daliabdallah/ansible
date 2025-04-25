@@ -10,7 +10,7 @@ import { REPostDetails } from "../../../Types/postsDataTypes";
 import "swiper/css";
 import "swiper/css/navigation";
 import { useAuth } from "../../../Hooks/AuthProvider";
-
+import BASE_URL from "../../../config";
 const REListingDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [listings, setListings] = useState<REPostDetails | null>(null);
@@ -25,7 +25,7 @@ const REListingDetails: React.FC = () => {
     const fetchPostDetails = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/api/v1/posts/${id}`,
+          `${BASE_URL}/api/v1/posts/${id}`,
           {
             headers: { "Content-Type": "application/json" },
           }
@@ -130,54 +130,65 @@ const REListingDetails: React.FC = () => {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-10 mt-4">
-        <div className="col-span-1 bg-lime-50">
-          <PropertyDetails {...listings} />
-        </div>
+      <div className="grid grid-cols-3 gap-10 mt-4 h-96">
+  {/* Box 1 */}
+  <div className="col-span-1 bg-lime-50 h-full rounded-xl shadow-md p-4">
+    <PropertyDetails {...listings} />
+  </div>
 
-        <div className="col-span-1 mt-4 w-full h-64 bg-red-50 flex flex-col items-center">
-          <p className="text-base md:text-lg text-black">
-            <strong>Available date to see the property</strong>
-            <div className="mt-1 whitespace-pre-line">
-              {listings.availableDate}
-            </div>
-          </p>
-          {listings.action === "rent" && (
-            <p className="text-base md:text-lg text-black mt-4">
-              <strong>Available date to rent the property</strong>
-              <div className="mt-1 whitespace-pre-line">
-                {listings.availableDateforRent}
-              </div>
-            </p>
-          )}
-        </div>
+  {/* Box 2 */}
+  <div className="col-span-1 w-full bg-red-50 flex flex-col items-center h-full rounded-xl shadow-md p-4 text-black">
+  <div className="w-full mb-4">
+    <p className="text-base md:text-lg font-semibold text-center">
+      📅 Available date to see the property
+    </p>
+    <div className="mt-1 whitespace-pre-line text-center text-lg font-medium">
+      {listings.availableDate}
+    </div>
+  </div>
 
-        <div className="col-span-1 p-4 w-full h-48 mt-10 bg-slate-100">
-          <div className="flex flex-col gap-4 mb-4">
-            <div>
-              <p className="text-xl font-semibold mb-4">📞 Contact Owner</p>
-              <p className="text-lg">{listings.FullName}</p>
-              <p className="flex flex-row gap-x-4">
-                <span className="text-lg">Phone Number:</span>
-                <div className=" whitespace-pre-line text-lg">
-                  {listings.phone}
-                </div>
-              </p>
-            </div>
-            <div className="flex flex-row-reverse">
-              <button
-                onClick={handleOpenConversation}
-                className="btn w-32 max-w-xs text-md rounded-xl px-2 bg-yellow-500 text-white hover:bg-yellow-400"
-              >
-                Message Owner
-              </button>
-            </div>
-          </div>
-          {chatError && (
-            <div className="mt-4 text-red-500 text-center">{chatError}</div>
-          )}
-        </div>
+  {listings.action === "rent" && (
+    <div className="w-full">
+      <p className="text-base md:text-lg font-semibold text-center">
+        🏠 Available date to rent the property
+      </p>
+      <div className="mt-1 whitespace-pre-line text-center text-lg font-medium">
+        {listings.availableDateforRent}
       </div>
+    </div>
+  )}
+</div>
+
+
+  {/* Box 3 */}
+  <div className="col-span-1 w-full bg-[#219EBC] text-white h-full rounded-2xl shadow-lg p-6 flex flex-col justify-between">
+  <div className="flex flex-col gap-4">
+    <div>
+      <p className="text-xl font-semibold mb-4">📞 Contact Owner</p>
+      <p className="text-lg">{listings.FullName}</p>
+      <div className="flex flex-row gap-x-2 mt-2">
+        <span className="text-lg">Phone Number:</span>
+        <span className="whitespace-pre-line text-lg font-medium">{listings.phone}</span>
+      </div>
+    </div>
+  </div>
+
+  <div className="mt-6 flex justify-end">
+    <button
+      onClick={handleOpenConversation}
+      className="w-36 text-md rounded-xl py-2 bg-yellow-500 text-white hover:bg-white hover:text-[#219EBC] transition-colors duration-300"
+      style={{ border: 'none' }}
+    >
+      Message Owner
+    </button>
+  </div>
+
+  {chatError && (
+    <div className="mt-4 text-red-300 text-center">{chatError}</div>
+  )}
+</div>
+
+</div>
     </div>
   );
 };

@@ -108,7 +108,7 @@ const Login: React.FC = () => {
       <div className="md:max-w-[700px] w-full px-4 rounded-3xl bg-white">
         <div className="text-center my-8">
           <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
-            Welcome Back
+            Bienvenue
           </h2>
         </div>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -121,7 +121,7 @@ const Login: React.FC = () => {
                 pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,6}$/,
               })}
               className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-              placeholder="Enter your email"
+              placeholder="Email"
             />
             {errors.email && (
               <p className="text-red-500">{errors.email.message}</p>
@@ -130,7 +130,7 @@ const Login: React.FC = () => {
           </div>
 
           <div className="mt-1">
-            <label className="text-base font-medium">Password</label>
+            <label className="text-base font-medium">Mot De Passe</label>
             <div className="relative w-full">
               <input
                 type={showPassword ? "text" : "password"}
@@ -143,11 +143,11 @@ const Login: React.FC = () => {
                   pattern: {
                     value: /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[a-zA-Z0-9]{8,}$/,
                     message:
-                      "Password must contain at least one uppercase letter, one lowercase letter, and one number",
+                      "Le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule et un chiffre.",
                   },
                 })}
                 className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-                placeholder="Enter your password"
+                placeholder="Entrer votre mot de passe"
               />
               <button
                 type="button"
@@ -168,7 +168,7 @@ const Login: React.FC = () => {
               className="font-medium text-base text-yellow-500"
               onClick={handleForgotPwd}
             >
-              Forgot password
+              Mot de passe oubliée?
             </button>
           </div>
 
@@ -184,9 +184,9 @@ const Login: React.FC = () => {
                           hover:scale-[1.01]
                           ease-in-out"
             >
-              Sign in
+              Se Connecter
             </button>
-            <p
+            {/* <p
               ref={errRef}
               className={
                 Error ? "errmsg text-red-500 text-center" : "offscreen"
@@ -217,7 +217,7 @@ const Login: React.FC = () => {
               </svg>
               Sign in with facbook
             </button>
-            <GoogleLoginButton />
+            <GoogleLoginButton /> */}
           </div>
         </form>
       </div>

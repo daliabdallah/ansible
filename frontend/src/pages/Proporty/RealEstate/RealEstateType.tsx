@@ -22,7 +22,7 @@ type PropertyType = {
 const propertyTypes: PropertyType[] = [
   {
     id: 1,
-    name: "Apartment",
+    name: "Appartement",
     icon: apartment,
     path: "/property/real-estate/type/Apartment",
   },
@@ -32,26 +32,24 @@ const propertyTypes: PropertyType[] = [
     icon: villa,
     path: "/property/real-estate/type/Villa",
   },
-  
   {
     id: 4,
-    name: "Office",
+    name: "Bureau",
     icon: office,
     path: "/property/real-estate/type/Office",
   },
   {
     id: 5,
-    name: "Building",
+    name: "Immeuble",
     icon: building1,
     path: "/property/real-estate/type/Building",
   },
-  
   {
     id: 7,
-    name: "Shop",
+    name: "Magasin",
     icon: sho4,
     path: "/property/real-estate/type/Shop",
-  },
+  }
 ];
 
 const RealEstateTypes: React.FC = () => {
@@ -60,7 +58,7 @@ const RealEstateTypes: React.FC = () => {
     <div>
         <div className="mx-auto px-4  md:px-8 max-w-screen-xl">
             <div className="text-center text-pretty	 pt-10 mx-auto mb-5" style={{ maxWidth: '600px' }}>
-                <h1 className="text-4xl font-bold pt-16 pb-8">Property Types</h1>
+                <h1 className="text-4xl font-bold pt-16 pb-8">Categories</h1>
                 <p className="text-gray-800 pb-4">
                     From cozy apartments to luxury villas, find your perfect property match for living or investment.
                 </p>

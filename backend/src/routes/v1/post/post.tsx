@@ -3,6 +3,7 @@ import express from 'express';
 import {uploadMiddleware} from '../../../middlewares/multer';
 import validator, { ValidationSource } from '../../../helpers/validator';
 import schema from './schema';
+
 import {
   createPost,
   deletePost,
@@ -10,6 +11,7 @@ import {
   getPost,
   updatePost,
   getUserPosts,
+  searchPosts,
   //likePost,
   //unlikePost,
 } from '../../../controllers/postController';
@@ -23,7 +25,7 @@ import { verifyCode } from '../../../controllers/mailController';
 
 const router = express.Router();
 router.get('/all', getAllPosts);
-
+router.get('/all/search/:category/:query', searchPosts);
 router.post('/sendVerifCode', sendVerificationCode);
 router.post('/verifyCode', verifyCode);
 

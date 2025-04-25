@@ -3,7 +3,7 @@ import Links from "./Components/Links";
 
 import UserRoutes from "../../../../Routes/UserRoutes";
 import { Link } from "react-router-dom";
-import Logo4 from "../../../../img/Logo4.png"
+import logo5 from "../../../../img/logo5.png"
 
 const Sidebar = (props: {
   open: boolean;
@@ -29,8 +29,8 @@ const Sidebar = (props: {
           className="ml-1 mt-1 h-2.5 font-poppins text-[30px] font-bold  text-yellow-500 "
         >
           <div className="flex flex-row items-center justify-center gap-2 py-1">
-            <img src={Logo4} alt="logo" className="w-full h-16 " />
-            <p className="text-2xl font-bold text-yellow-500">RVTraiding</p>
+            <img src={logo5} alt="logo" className="w-full h-16 " />
+            {/* <p className="text-2xl font-bold text-yellow-500">RVTraiding</p> */}
           </div>
         </Link>
       </div>

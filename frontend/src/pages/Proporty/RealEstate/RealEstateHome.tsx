@@ -23,17 +23,16 @@ const RealEstateHome: React.FC = () => {
               <img src={home} alt="Shoes" className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
-              <h2 className="card-title">Buy a home</h2>
+              <h2 className="card-title">Acheter une Immobilier</h2>
               <p>
-                Discover your perfect home with our comprehensive listings and
-                expert advice.
+              Découvrez la maison parfaite grâce à nos annonces complètes et nos conseils d'experts.
               </p>
               <div className="card-actions">
                 <button
                   onClick={() => navigate("/real-estate/posts-for-sell")}
                   className="btn bg-yellow-600 hover:bg-yellow-500 text-white"
                 >
-                  Browse homes
+                  Parcourir les Immobiliers
                 </button>
               </div>
             </div>
@@ -44,17 +43,16 @@ const RealEstateHome: React.FC = () => {
               <img src={home} alt="Shoes" className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
-              <h2 className="card-title">Sell a home</h2>
+              <h2 className="card-title">Vendre un Immobilier</h2>
               <p>
-                Boost your sale with our expertise for smooth sailing to your
-                goals.
+              Boostez votre achat grâce à notre expertise pour atteindre vos objectifs en toute sérénité.
               </p>
               <div className="card-actions">
                 <button
                   onClick={() => navigate("/addProperty")}
                   className="btn bg-yellow-600 hover:bg-yellow-500 text-white"
                 >
-                 Application form
+                 Formulaire de demande
                 </button>
               </div>
             </div>
@@ -65,17 +63,16 @@ const RealEstateHome: React.FC = () => {
               <img src={home} alt="Shoes" className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
-              <h2 className="card-title">Rent a home</h2>
+              <h2 className="card-title">Louer</h2>
               <p>
-                Find your ideal home effortlessly with our curated listings and
-                personalized support.
+              Trouvez facilement votre maison idéale grâce à nos annonces sélectionnées et notre accompagnement personnalisé.
               </p>
               <div className="card-actions">
                 <button
                   onClick={() => navigate("/real-estate/posts-for-rent")}
                   className="btn bg-yellow-600 hover:bg-yellow-500 text-white"
                 >
-                  Find rentals
+                  Trouver des locations
                 </button>
               </div>
             </div>

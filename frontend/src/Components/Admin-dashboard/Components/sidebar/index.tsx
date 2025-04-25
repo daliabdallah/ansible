@@ -2,7 +2,7 @@ import { HiX } from "react-icons/hi";
 import Links from "./components/Links";
 
 import adminRoutes from "../../../../Routes/adminRoutes";
-import Logo4 from "../../../../img/Logo4.png"
+import logo5 from "../../../../img/logo5.png"
 
 const Sidebar = (props: {
   open: boolean;
@@ -24,8 +24,8 @@ const Sidebar = (props: {
 
       <div className={`mx-[56px] mt-[50px] flex items-center`}>
         <div className="flex flex-row items-center justify-center gap-2 py-1">
-          <img src={Logo4} alt="logo" className="w-full h-16 " />
-          <p className="text-2xl font-bold text-yellow-500">RVTraiding</p>
+          <img src={logo5} alt="logo" className="w-full h-16 " />
+          {/* <p className="text-2xl font-bold text-yellow-500">RVTraiding</p> */}
         </div>
       </div>
       <div className="mb-7 mt-[58px] h-px bg-gray-300 " />

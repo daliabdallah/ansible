@@ -61,5 +61,6 @@ const UserRoutes = [
     icon: <MdNewReleases className="h-6 w-6" />,
     component: <ReclamationForm />,
   },
+  
 ];
 export default UserRoutes;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Avatar from "../../../img/Avatar.png";
 import PostCard from "../../Posts/Components/PostCard";
-
+import BASE_URL from "../../../config";
 interface User {
   id: string;
   name: string;
@@ -51,7 +51,7 @@ const UserInfoModal: React.FC<Props> = ({ isOpen, onClose, user }) => {
         console.log("user id:", user.id)
         try {
           const response = await axios.get(
-            `http://localhost:3000/api/v1/posts/${user.id}`
+            `${BASE_URL}/api/v1/posts/${user.id}`
           );
           console.log("user post:", response)
           setPosts(response.data.data.posts);

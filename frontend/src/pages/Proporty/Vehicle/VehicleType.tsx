@@ -20,28 +20,29 @@ type PropertyType = {
 const propertyTypes: PropertyType[] = [
   {
     id: 1,
-    name: "Cars",
+    name: "Voitures",
     icon: voitureMusclee,
-    path: "/property/vehicle/type/Cars",
+    path: "/property/vehicle/type/Voitures",
   },
   {
     id: 2,
-    name: "Moto",
+    name: "Motos",
     icon: moto,
     path: "/property/vehicle/type/Motos",
   },
   {
     id: 3,
-    name: "Truck",
+    name: "Camions",
     icon: livraison,
-    path: "/property/vehicle/type/Truck",
+    path: "/property/vehicle/type/Camions",
   },
   {
     id: 4,
-    name: "Other",
+    name: "Autres",
     icon: truck,
-    path: "/property/vehicle/type/Other",
+    path: "/property/vehicle/type/Autres",
   },
+  
 ];
 
 const VehiculeType: React.FC = () => {
@@ -49,9 +50,9 @@ const VehiculeType: React.FC = () => {
   return (
     <div className="mx-auto px-4  md:px-8 max-w-screen-xl">
         <div className="text-center text-pretty	 pt-10 mx-auto mb-5" style={{ maxWidth: '600px' }}>
-            <h1 className="text-4xl font-bold pt-16 pb-8">Vehicule Property Types</h1>
+            <h1 className="text-4xl font-bold pt-16 pb-8">Catégories</h1>
             <p className="text-gray-800 pb-4">
-                From cozy apartments to luxury villas, find your perfect property match for living or investment.
+            Des voitures économiques aux véhicules de luxe, trouvez votre voiture idéale pour la conduite ou l'investissement.
             </p>
         </div>
 

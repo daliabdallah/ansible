@@ -5,7 +5,7 @@ import { UserData } from '../../Types/UserTypes';
 import { useUser } from '../../Context/UserContext';
 import { sendVerificationCode } from "../services/auth/AuthService"
 import axios from 'axios';
-
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 
 interface RegistreProps {
@@ -15,6 +15,7 @@ interface RegistreProps {
 
 const Registre: React.FC<RegistreProps> = () => {
   const [error, setError] = useState<string>("");
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -23,8 +24,9 @@ const Registre: React.FC<RegistreProps> = () => {
   const { openModal, closeModal, setUserData } = useModals();
   //const { setUser } = useUser();
 
-
-  
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
 
   const onSubmit = async (data: UserData) => {
     console.log("Registre data:", data);
@@ -57,22 +59,22 @@ const Registre: React.FC<RegistreProps> = () => {
           <div className="mt-2">
             <div className="text-center my-8">
               <h2 className="text-2xl font-bold text-gray-800">
-                Welcome to our Makaan
+                Bienvenue à Lahbazi
               </h2>
               <p className="text-md text-gray-600 mt-2">
-                Please fill in the details to create your account.
+                Remplir les détails pour créer votre compte
               </p>
             </div>
 
             <div>
-              <label className="text-base font-medium">First Name</label>
+              <label className="text-base font-medium">Prénom</label>
               <input
                 type="text"
                 {...register("firstname", {
                   required: "First name is required",
                 })}
                 className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-                placeholder="Enter your first name"
+                placeholder="Entrer votre prenom"
               />
               {errors.firstname && (
                 <p className="text-red-500">{errors.firstname.message}</p>
@@ -80,12 +82,12 @@ const Registre: React.FC<RegistreProps> = () => {
             </div>
 
             <div>
-              <label className="text-base font-medium">Last Name</label>
+              <label className="text-base font-medium">Nom</label>
               <input
                 type="text"
                 {...register("lastname", { required: "Last name is required" })}
                 className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-                placeholder="Enter your last name"
+                placeholder="Entrer votre nom"
               />
               {errors.lastname && (
                 <p className="text-red-500">{errors.lastname.message}</p>
@@ -105,7 +107,7 @@ const Registre: React.FC<RegistreProps> = () => {
                   },
                 })}
                 className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-                placeholder="Enter your email"
+                placeholder="Entrer votre email"
               />
               {errors.email && (
                 <p className="text-red-500">{errors.email.message}</p>
@@ -113,14 +115,15 @@ const Registre: React.FC<RegistreProps> = () => {
             </div>
 
             <div>
-              <label className="text-base font-medium">Password</label>
+              <label className="text-base font-medium">Mot de passe</label>
+              <div className="relative w-full">
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 {...register("password", {
-                  required: "Password is required",
+                  required: "Mot de passe est obligatoire",
                   minLength: {
                     value: 8,
-                    message: "Password must be at least 8 characters long",
+                    message: "Mot de passe doit contenir au moins 8 caractères",
                   },
                   pattern: {
                     value: /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[a-zA-Z0-9]{8,}$/,
@@ -129,11 +132,16 @@ const Registre: React.FC<RegistreProps> = () => {
                   },
                 })}
                 className="w-full border-2 border-gray-100 rounded-xl p-2 mt-1 bg-transparent"
-                placeholder="Enter your password"
+                placeholder="Entrer votre mot de passe"
               />
-              {errors.password && (
-                <p className="text-red-500">{errors.password.message}</p>
-              )}
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                className="absolute inset-y-0 right-3 flex items-center text-gray-500"
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
             </div>
             {error && <p className="text-red-500 text-md my-1">{error}</p>}
             <div className="mt-4 flex flex-col gap-y-4">
@@ -141,7 +149,7 @@ const Registre: React.FC<RegistreProps> = () => {
                 type="submit"
                 className="bg-yellow-500 hover:bg-yellow-400 text-white text-lg font-bold py-2 rounded-xl active:scale-[.98] active:duration-75 transition-all hover:scale-[1.01] ease-in-out"
               >
-                Sign up
+                Créer Compte
               </button>
             </div>
           </div>

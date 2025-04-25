@@ -5,7 +5,7 @@ import { Navigation , Pagination} from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
+import BASE_URL from "../../../config";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import { VHPostDetails } from "../../../Types/postsDataTypes";
@@ -26,7 +26,7 @@ const VehicleListingDetails: React.FC = () => {
      const fetchPostDetails = async () => {
        try {
          const response = await axios.get(
-           `http://localhost:3000/api/v1/posts/${id}`,
+           `${BASE_URL}/api/v1/posts/${id}`,
            {
              headers: { "Content-Type": "application/json" },
            }

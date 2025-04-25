@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { VHPostDetails } from "../../../Types/postsDataTypes";
 import VHPostCard from "../../../Components/Posts/Components/VHPostCard";
-
+import BASE_URL from "../../../config";
 import PostCard from "../../../Components/Posts/Components/PostCard";
 import Pagination from "../../../Components/Pagination/Pagination";
 import useFavorites from "../../../Hooks/useFavorites";
@@ -25,7 +25,7 @@ const PropertyListingVH = () => {
       try {
         console.log("Sub-Category:", type);
         const response = await axios.get(
-          `http://localhost:3000/api/v1/posts/all`,
+          `${BASE_URL}/api/v1/posts/all`,
           {
             params: { subCategory: type },
           }

@@ -165,7 +165,7 @@ import axios from "axios";
 import Pusher from "pusher-js";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css"; // Import toastify CSS
-
+import BASE_URL from "../../../config";
 interface Chat {
   _id: string;
   members: string[];
@@ -207,7 +207,7 @@ const ChatList: React.FC = () => {
 
             try {
               const postResponse = await axiosPrivate.get(
-                `http://localhost:3000/api/v1/posts/${chat.postId}`
+                `${BASE_URL}/api/v1/posts/${chat.postId}`
               );
 
               const category = postResponse.data.data.category;

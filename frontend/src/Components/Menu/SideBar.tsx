@@ -8,12 +8,12 @@ import { Fragment } from "react";
 import { Menu, Transition } from "@headlessui/react";
 
 import classnames from "classnames";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { FaChevronDown, FaChevronUp, FaSearch } from "react-icons/fa";
 import { IoChatboxOutline } from "react-icons/io5";
 import { IoNotificationsOutline } from "react-icons/io5";
 
 import Avatar from "../../img/Avatar.png";
-import Logo4 from "../../img/Logo4.png";
+import logo5 from "../../img/logo5.png";
 
 
 interface SidebarProps {
@@ -26,12 +26,24 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
   const { profilePicUrl } = useUser();
   const { isAuthenticated, logout } = useAuth();
   const { openModal } = useModals();
-
+  const [searchCategory, setSearchCategory] = useState(""); // "real-estate" or "vehicle"
+  const [searchQuery, setSearchQuery] = useState("");
   const handleItemClick = (path: string) => {
     navigate(path);
     closeNav();
   };
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchCategory) {
+      alert("Please select a category to search.");
+      return;
+    }
 
+    if (searchQuery.trim()) {
+      navigate(`/${searchCategory}/search?q=${encodeURIComponent(searchQuery)}`);
+      setSearchQuery("");
+    }
+  };
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 50) {
@@ -52,11 +64,40 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
           className="text-3xl text-yellow-500 hover:text-yellow-500 capitalize font-bold"
         >
           <div className="flex flex-row items-center justify-center gap-2 py-1">
-            <img src={Logo4} alt="logo" className="w-full h-16 " />
-            <p className="text-2xl font-bold text-yellow-500">RVTraiding</p>
+            <img src={logo5} alt="logo" className="w-full h-16 " />
+            {/* <p className="text-2xl font-bold text-yellow-500">Lahbazi</p> */}
           </div>
         </Link>
       </div>
+       <div className="w-45 md:w-72 lg:w-80">
+        {/* Search Input with Category Dropdown */}
+        <form onSubmit={handleSearch} className="relative ml-3 md:flex flex-1 max-w-xl items-center">
+                <input
+                  type="text"
+                  placeholder="Recherche ..."
+                  className="pl-4 pr-32 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-full"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+      
+                <select
+                  className="absolute right-10 top-1/2 transform -translate-y-1/2 text-sm bg-white border-none focus:outline-none text-gray-600"
+                  value={searchCategory}
+                  onChange={(e) => setSearchCategory(e.target.value)}
+                >
+                  <option value="">Type</option>
+                  <option value="realEstate">Immobilier</option>
+                  <option value="vehicle">Vehicule</option>
+                </select>
+      
+                <button
+                  type="submit"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-yellow-500"
+                >
+                  <FaSearch />
+                </button>
+              </form>
+       </div>
       <ul>
         <li className="p-4">
           <Menu>
@@ -69,7 +110,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                   }`}
                   onClick={() => handleItemClick("/")}
                 >
-                  HOME
+                  Acceuil
                 </Link>
               )}
             </Menu.Item>
@@ -81,7 +122,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
             {({ open }) => (
               <>
                 <Menu.Button className="hover:text-yellow-500 text-black focus:text-yellow-500 flex px-4 py-2">
-                  REAL ESTATE
+                  Immobiliers
                   <span className="ml-2 pt-1">
                     {open ? <FaChevronUp /> : <FaChevronDown />}
                   </span>
@@ -95,7 +136,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                   leaveFrom="transform opacity-100 scale-100"
                   leaveTo="transform opacity-0 scale-95"
                 >
-                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-56  rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none z-50">
+                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-55  rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none z-50">
                     <Menu.Item>
                       {({ active }) => (
                         <Link
@@ -106,7 +147,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                           )}
                           onClick={() => handleItemClick("/real-estate/type")}
                         >
-                          PROPERTY TYPE
+                          Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -121,7 +162,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                           )}
                           onClick={() => handleItemClick("/real-estate/list")}
                         >
-                          PROPERTY LIST
+                          Mes Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -137,7 +178,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
             {({ open }) => (
               <>
                 <Menu.Button className="hover:text-yellow-500 text-black focus:text-yellow-500 flex px-4 py-2">
-                  VEHICULE
+                  Vehicules
                   <span className="ml-2 pt-1">
                     {open ? <FaChevronUp /> : <FaChevronDown />}
                   </span>
@@ -152,7 +193,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                   leaveFrom="transform opacity-100 scale-100"
                   leaveTo="transform opacity-0 scale-95"
                 >
-                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none z-50">
+                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-55 rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none z-50">
                     <Menu.Item>
                       {({ active }) => (
                         <Link
@@ -163,7 +204,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                           )}
                           onClick={() => handleItemClick("/vehicles/type")}
                         >
-                          PROPERTY TYPE
+                          Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -178,7 +219,7 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
                           )}
                           onClick={() => handleItemClick("/vehicle/list")}
                         >
-                          PROPERTY LIST
+                          Mes Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -194,20 +235,21 @@ const SideBar: React.FC<SidebarProps> = ({closeNav}) => {
             to="/addProperty"
             className="hover:text-yellow-500 text-black focus:text-yellow-500 flex px-4 py-2"
           >
-            ADD PROPERTY
+            Ajouter Publication
           </Link>
         </li>
 
         {/* Conditionally render Account or Profile based on isAuthenticated */}
         {!isAuthenticated ? (
           <li className="p-4">
-            <button
-              className="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-white rounded"
-              onClick={() => openModal("signIn")}
-            >
-              Sign In
-            </button>
-          </li>
+          <button
+            className="px-4 py-2 text-white rounded hover:bg-yellow-400"
+            style={{ backgroundColor: '#219EBC' }}
+            onClick={() => openModal("signIn")}
+          >
+            Se Connecter
+          </button>
+        </li>
         ) : (
           <>
             <li className="px-4 py-2">

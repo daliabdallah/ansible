@@ -6,7 +6,7 @@ import { useBreadcrumbs } from "../../../Context/BreadCrumbsContext";
 import useFavorites from "../../../Hooks/useFavorites";
 import PostCard from "../Components/PostCard";
 import Pagination from "../../Pagination/Pagination";
-
+import BASE_URL from "../../../config";
 import Breadcrumbs from "../../Util/Breadcrumbs";
 import RealEstateFilter from "../../Filter/RealEstateFilter";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
@@ -94,7 +94,7 @@ useEffect(() => {
      console.log("Sending API request with params:", params);
 
      const response = await axios.get(
-       "http://localhost:3000/api/v1/posts/all",
+       `${BASE_URL}/api/v1/posts/all`,
        { params }
      );
      console.log("Get Post for rent Response:", response.data);
@@ -157,10 +157,10 @@ useEffect(() => {
     <div className="mx-2 pt-24 text-center">
       <div className="pb-10">
         <h1 className="text-2xl font-semibold text-black pb-6">
-          Explore Your Next Home for Rent
+        Explorez votre prochain domicile
         </h1>
         <p className="pb-8">
-          Find the perfect rental property tailored to your needs.
+        Trouvez la propriété de location parfaite adaptée à vos besoins.
         </p>
         {/* <RealEstateFilter
           filters={filters}

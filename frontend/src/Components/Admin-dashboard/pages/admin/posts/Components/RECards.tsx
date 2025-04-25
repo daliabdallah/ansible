@@ -134,7 +134,7 @@ import Pagination from "../../../../../Pagination/Pagination";
 import REpost from "../../../../../Common/postforAdmin/REpost";
 import { axiosPrivate } from "../../../../../../api/auth";
 import RealEstateModal from "../../manageAds/Components/RealEstateModal";
-
+import BASE_URL from "../../../../../../config";
 interface RECardsProps {
   filters: {
     action: string;
@@ -156,7 +156,7 @@ const RECards: React.FC<RECardsProps> = ({ filters }) => {
     const fetchListings = async () => {
       try {
         const response = await axiosPrivate.get(
-          "http://localhost:3000/api/v1/posts/all",
+          `${BASE_URL}/posts/all`,
           {
             params: {
               category: "realEstate",

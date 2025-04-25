@@ -29,7 +29,7 @@ const RegistreModal: React.FC= () => {
         </button>
         <div className="divider mx-4">or</div>
         <div className="flex flex-row gap-2 mt-2 ml-4">
-          <p>Already have an account!</p>
+          <p>Vous avez déjà un compte ?</p>
           <button
             className=" bg-white text-yellow-500 text-bold "
             onClick={() => {
@@ -37,7 +37,7 @@ const RegistreModal: React.FC= () => {
               openModal("signIn");
             }}
           >
-            Sign In
+            Se connecter
           </button>
         </div>
       </div>

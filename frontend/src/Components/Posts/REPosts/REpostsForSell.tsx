@@ -6,7 +6,7 @@ import useFavorites from "../../../Hooks/useFavorites";
 import { REPostDetails } from "../../../Types/postsDataTypes";
 import Breadcrumbs from "../../Util/Breadcrumbs";
 import RealEstateFilter from "../../Filter/RealEstateFilter";
-
+import BASE_URL from "../../../config";
 import { useBreadcrumbs } from "../../../Context/BreadCrumbsContext";
 import PostCard from "../Components/PostCard";
 import Pagination from "../../Pagination/Pagination";
@@ -61,7 +61,7 @@ const REPostsForSell: React.FC = () => {
 
     try {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/posts/all",
+        `${BASE_URL}/api/v1/posts/all`,
         { params }
       );
 
@@ -184,9 +184,9 @@ const REPostsForSell: React.FC = () => {
     <div className="pt-24 text-center">
       <div className="pb-10">
         <h1 className="text-2xl font-semibold text-black pb-6">
-          Your Gateway to Homeownership
+          Explorez votre prochain domicile 
         </h1>
-        <p className="pb-8">Discover Properties that Align with Your Vision</p>
+        <p className="pb-8">Trouvez la propriété de location parfaite adaptée à vos besoins.</p>
         <RealEstateFilter
           filters={filters}
           onChange={(field, value) =>

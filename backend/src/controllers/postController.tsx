@@ -12,6 +12,7 @@ import { request } from 'http';
 import UserRepo from '../database/repository/UserRepos';
 //import UserRepo from 'src/database/repository/UserRepos';
 import PostRepo from '../database/repository/PostRepos';
+import { PostModel } from '../database/model/Post';
 
 export const createPost = asyncHandler(async (req: ProtectedRequest, res: Response) => {
   
@@ -219,4 +220,45 @@ export const getUserPosts = asyncHandler(async (req: ProtectedDataRequest, res: 
 
 
 
+//search controller
+export const searchPosts = async (req: Request, res: Response) => {
+  try {
+    const { category } = req.params;
+    const { query } = req.params; // Search term from query string
 
+    console.log('Category:', category);
+    console.log('Search term:', query);
+
+    if (!category) {
+      return res.status(400).json({ message: 'Category is required' });
+    }
+
+    if (!query) {
+      return res.status(400).json({ message: 'Search query is required' });
+    }
+
+    // Create a regular expression for the search term (case-insensitive)
+    const regexQuery = new RegExp(query, 'i');
+
+    // Find posts that match the category and have the search term in the description or FullName
+    const posts = await PostModel.find({
+      category: category,
+      $or: [
+        { description: { $regex: regexQuery } },
+        { subCategory: { $regex: regexQuery } },
+        { action: { $regex: regexQuery } },
+        // Add other fields if necessary
+      ],
+    });
+
+    if (posts.length === 0) {
+      return res.status(404).json({ message: 'No posts found matching the search criteria' });
+    }
+
+    return res.status(200).json(posts);
+    
+  } catch (error) {
+    console.error('Error fetching posts:', error);
+    return res.status(500).json({ message: 'An error occurred while fetching posts' });
+  }
+};

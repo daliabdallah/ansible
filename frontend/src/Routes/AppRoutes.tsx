@@ -27,7 +27,7 @@ import PropertyListingRE from "../pages/Proporty/RealEstate/PropertyListingRE";
 import PropertyListingVH from "../pages/Proporty/Vehicle/PropertyListingVH";
 import REListingDetails from "../Components/Posts/REPosts/REListingDetails";
 import VHListingDetails from "../Components/Posts/VHPosts/VHListingDetails";
-
+import Result from "../pages/result";
 import EditREPost from "../Components/User/Components/post/EditPosts/EditREPost";
 import EditVHPost from "../Components/User/Components/post/EditPosts/EditVHPost";
 
@@ -40,7 +40,7 @@ function AppRoutes () {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-
+        <Route path="/:category/:query" element={<Result />} />
         <Route path="/real-estate-home" element={<RealEstateHome />} />
         <Route path="/real-estate/type" element={<RealEstateTypes />} />
         <Route path="/real-estate/list" element={<RealEstateList />} />
@@ -101,7 +101,7 @@ function AppRoutes () {
           }
         />
       </Route>
-
+      
       <Route
         path="/user/*"
         element={

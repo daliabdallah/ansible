@@ -8,7 +8,7 @@
  
  
  export const stepTitles = [
-    "Category & Action",
+    "Category & Acti",
     "Property Info",
     "Listing Details",
     "Media",

@@ -82,9 +82,9 @@ const PropertyListing = () => {
     <div className="pt-24 text-center">
       <div className="pb-16">
         <h1 className="text-2xl font-semibold text-black pb-6">
-          Your Gateway to Homeownership
+          Explorez votre prochain domicile
         </h1>
-        <p>Discover Properties that Align with Your Vision</p>
+        <p>Trouvez la propriété de location parfaite adaptée à vos besoins.</p>
       </div>
       <div className="flex flex-wrap items-center justify-center">
         {currentListings.map((listing) => (

@@ -1,10 +1,10 @@
 import axios from 'axios';
-
+import BASE_URL from '../config';
 
 import { refreshAccessToken } from '../Hooks/RefreshToken';
 
 
-const BASE_URL = 'http://localhost:3000';
+
 
 
 export const axiosPrivate = axios.create({

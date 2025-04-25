@@ -1,20 +1,19 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect, Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Menu, Transition } from "@headlessui/react";
+import classnames from "classnames";
+
 import { useModals } from "../../Context/ModalContext";
 import { useAuth } from "../../Hooks/AuthProvider";
 import { useUser } from "../../Context/UserContext";
 import { useNotifications } from "../../Context/chat/NotificationContext";
-import { Fragment } from "react";
+
 import NotificationAndChat from "./NotificationAndChat";
 
-import { Menu, Transition } from "@headlessui/react";
-import classnames from "classnames";
-
-import { FaChevronDown, FaChevronUp, FaHandshake } from "react-icons/fa";
+import { FaChevronDown, FaChevronUp, FaSearch } from "react-icons/fa";
 
 import Avatar from "../../img/Avatar.png";
-import Logo4 from "../../img/Logo4.png";
-
+import logo5 from "../../img/logo5.png";
 
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
@@ -26,27 +25,37 @@ const Navbar: React.FC = () => {
     fetchUserNotifications,
     handleNotificationClick,
   } = useNotifications();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [profilePicUrl, setProfilePicUrl] = useState<string | null>(null);
+  const [searchCategory, setSearchCategory] = useState(""); // "real-estate" or "vehicle"
 
-   const [profilePicUrl, setProfilePicUrl] = useState<string | null>(null);
-
-   useEffect(() => {
-     const storedProfilePic = sessionStorage.getItem("profilePicUrl");
-     if (storedProfilePic) {
-       setProfilePicUrl(`${storedProfilePic}?t=${new Date().getTime()}`); // Cache busting
-     }
-   }, []);
+  useEffect(() => {
+    const storedProfilePic = sessionStorage.getItem("profilePicUrl");
+    if (storedProfilePic) {
+      setProfilePicUrl(`${storedProfilePic}?t=${new Date().getTime()}`);
+    }
+  }, []);
 
   const handleItemClick = (path: string) => {
     navigate(path);
   };
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchCategory) {
+      alert("Please select a category to search.");
+      return;
+    }
+
+    if (searchQuery.trim()) {
+      navigate(`/${searchCategory}/search?q=${encodeURIComponent(searchQuery)}`);
+      setSearchQuery("");
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -68,39 +77,65 @@ const Navbar: React.FC = () => {
 
   return (
     <div className="mx-auto w-full mx-4 h-20 flex justify-between items-center max-w-screen-xl">
-      <div className="flex flex-row items-center justify-center gap-2 py-1">
-        <img src={Logo4} alt="logo" className="w-full h-16 " />
-        <p className="text-2xl font-bold text-yellow-500">Lahbazi</p>
+      <div className="flex flex-1 items-center gap-2 py-1">
+        <img src={logo5} alt="logo" className="w-22 h-14" />
+        {/* <p className="text-2xl font-bold text-yellow-500">Lahbaz</p> */}
+
+        {/* Search Input with Category Dropdown */}
+        <form onSubmit={handleSearch} className="relative ml-4 hidden md:flex flex-1 max-w-xl items-center">
+          <input
+            type="text"
+            placeholder="Recherche ..."
+            className="pl-4 pr-32 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-full"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+
+          <select
+            className="absolute right-10 top-1/2 transform -translate-y-1/2 text-sm bg-white border-none focus:outline-none text-gray-600"
+            value={searchCategory}
+            onChange={(e) => setSearchCategory(e.target.value)}
+          >
+            <option value="">Type</option>
+            <option value="realEstate">Immobilier</option>
+            <option value="vehicle">Vehicule</option>
+          </select>
+
+          <button
+            type="submit"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-yellow-500"
+          >
+            <FaSearch />
+          </button>
+        </form>
       </div>
 
-      <ul className=" hidden md:flex items-center justify-between text-base">
+      {/* Menu Items */}
+      <ul className="hidden md:flex items-center justify-between text-base">
         <li className="px-4 py-2">
           <Menu>
             <Menu.Item>
               {({ active }) => (
                 <Link
                   to="/"
-                  className={`block px-4 py-2 text-sm  ${
-                    active ? "text-yellow-500" : "text-black"
-                  }`}
+                  className={`block px-4 py-2 text-sm ${active ? "text-yellow-500" : "text-black"}`}
                   onClick={() => handleItemClick("/")}
                 >
-                  HOME
+                  Acceuil
                 </Link>
               )}
             </Menu.Item>
           </Menu>
         </li>
 
+        {/* Real Estate Dropdown */}
         <li className="p-4">
           <Menu as="div" className="relative inline-block text-left">
             {({ open }) => (
               <>
                 <Menu.Button className="hover:text-yellow-500 text-black text-sm focus:text-yellow-500 flex px-4 py-2">
-                  REAL ESTATE
-                  <span className="ml-2 pt-1">
-                    {open ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
+                  Immobiliers
+                  <span className="ml-2 pt-1">{open ? <FaChevronUp /> : <FaChevronDown />}</span>
                 </Menu.Button>
                 <Transition
                   as={Fragment}
@@ -111,7 +146,7 @@ const Navbar: React.FC = () => {
                   leaveFrom="transform opacity-100 scale-100"
                   leaveTo="transform opacity-0 scale-95"
                 >
-                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-56  rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none">
+                  <Menu.Items className="origin-top-left absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white divide-y divide-gray-100 focus:outline-none">
                     <Menu.Item>
                       {({ active }) => (
                         <Link
@@ -122,22 +157,21 @@ const Navbar: React.FC = () => {
                           )}
                           onClick={() => handleItemClick("/real-estate/type")}
                         >
-                          PROPERTY TYPE
+                          Publications
                         </Link>
                       )}
                     </Menu.Item>
-
                     <Menu.Item>
                       {({ active }) => (
                         <Link
                           to="/real-estate/list"
                           className={classnames(
-                            active ? " text-yellow-500" : "text-black text-sm",
+                            active ? "text-yellow-500" : "text-black text-sm",
                             "block px-4 py-2 text-sm"
                           )}
                           onClick={() => handleItemClick("/real-estate/list")}
                         >
-                          PROPERTY LIST
+                          Mes Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -147,17 +181,16 @@ const Navbar: React.FC = () => {
             )}
           </Menu>
         </li>
+
+        {/* Vehicle Dropdown */}
         <li className="p-4">
           <Menu as="div" className="relative inline-block text-left">
             {({ open }) => (
               <>
                 <Menu.Button className="hover:text-yellow-500 text-sm text-black focus:text-yellow-500 flex px-4 py-2">
-                  VEHICULE
-                  <span className="ml-2 pt-1">
-                    {open ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
+                  Vehicules
+                  <span className="ml-2 pt-1">{open ? <FaChevronUp /> : <FaChevronDown />}</span>
                 </Menu.Button>
-
                 <Transition
                   as={Fragment}
                   enter="transition ease-out duration-100"
@@ -173,27 +206,26 @@ const Navbar: React.FC = () => {
                         <Link
                           to="/vehicles/type"
                           className={classnames(
-                            active ? " text-yellow-500" : "text-black text-sm",
+                            active ? "text-yellow-500" : "text-black text-sm",
                             "block px-4 py-2 text-sm"
                           )}
                           onClick={() => handleItemClick("/vehicles/type")}
                         >
-                          PROPERTY TYPE
+                          Voir Publications
                         </Link>
                       )}
                     </Menu.Item>
-
                     <Menu.Item>
                       {({ active }) => (
                         <Link
                           to="/vehicle/list"
                           className={classnames(
-                            active ? " text-yellow-500" : "text-black text-sm",
+                            active ? "text-yellow-500" : "text-black text-sm",
                             "block px-4 py-2 text-sm"
                           )}
                           onClick={() => handleItemClick("/vehicle/list")}
                         >
-                          PROPERTY LIST
+                          Mes Publications
                         </Link>
                       )}
                     </Menu.Item>
@@ -209,19 +241,21 @@ const Navbar: React.FC = () => {
             to="/addProperty"
             className="hover:text-yellow-500 text-black text-sm focus:text-yellow-500 flex px-4 py-2"
           >
-            ADD PROPERTY
+            Ajouter
           </Link>
         </li>
 
+        {/* Authenticated User Section */}
         {!isAuthenticated ? (
           <li className="p-4">
-            <button
-              className="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-white rounded"
-              onClick={() => openModal("signIn")}
-            >
-              Sign In
-            </button>
-          </li>
+          <button
+            className="px-4 py-2 text-white rounded hover:bg-yellow-400"
+            style={{ backgroundColor: '#219EBC' }}
+            onClick={() => openModal("signIn")}
+          >
+            Se Connecter
+          </button>
+        </li>
         ) : (
           userRole === "USER" && (
             <>

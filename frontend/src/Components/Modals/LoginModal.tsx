@@ -33,7 +33,7 @@ const LoginModal: React.FC = () => {
           </button>
           <div className="divider mx-4">or</div>
           <div className="flex gap-2 items-center pl-4 mt-2">
-            <p>Don't have an account ?</p>
+            <p>Vous n'avez pas de compte ?</p>
             <button
               type="button"
               className=" bg-white text-yellow-500 text-bold"
@@ -42,7 +42,7 @@ const LoginModal: React.FC = () => {
                 openModal("signUp");
               }}
             >
-              Sign Up
+              Créer Compte
             </button>
           </div>
         </div>
