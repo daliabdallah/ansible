@@ -6,8 +6,8 @@
   "scripts": {
     "start": "NODE_ENV=production npm run build && npm run serve",
     "start:dev": "ts-node-dev -r dotenv/config src/index.tsx",
-    "serve": "node -r dotenv/config build/src/server.js",
-    "build": "npm run clean && npm run build-tsx",
+    "serve": "node -r dotenv/config build/index.js",
+    "build": "npm run clean && npm run build-ts",
     "watch": "concurrently -k -p \"[{name}]\" -n \"TypeScript,Node\" -c \"yellow.bold,cyan.bold,green.bold\" \"npm run watch-ts\" \"npm run watch-node\"",
     "watch-node": "nodemon -r dotenv/config build/src/index.js",
     "clean": "rimraf ./build/src",

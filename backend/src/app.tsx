@@ -82,7 +82,7 @@
 //   } else {
 //     if (environment === 'development') {
 //       Logger.error(err);
-      
+
 //       return res.status(500).send({ status: 'fail', message: err.message });
 //     }
 //     ApiError.handle(new InternalError(), res);
@@ -135,7 +135,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 });
 
 app.use(cors({
-  origin: 'http://localhost:3001', // Front-end origin
+  origin: corsUrl, // Front-end origin
   credentials: true,
 }));
 app.use(session({ secret: 'your-session-secret', resave: false, saveUninitialized: true }));
