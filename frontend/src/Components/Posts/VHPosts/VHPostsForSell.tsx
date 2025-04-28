@@ -197,6 +197,7 @@ import Pagination from "../../Pagination/Pagination";
 import VehicleFilter from "../../Filter/VehicleFilter";
 import { useBreadcrumbs } from "../../../Context/BreadCrumbsContext";
 import Breadcrumbs from "../../Util/Breadcrumbs";
+import BASE_URL from "../../../config";
 
 interface QueryParams {
   category: string;
@@ -265,7 +266,7 @@ const VHPostsForSell: React.FC = () => {
         console.log("Sending API request with params:", params);
 
         const response = await axios.get(
-          "http://localhost:3000/api/v1/posts/all",
+          `${BASE_URL}/api/v1/posts/all`,
           { params }
         );
 

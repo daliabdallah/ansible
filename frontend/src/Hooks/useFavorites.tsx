@@ -66,6 +66,7 @@ import { axiosPrivate } from "../api/auth";
 import { AuthContext } from "../Context/AuthContext";
 import { useAuth } from "./AuthProvider";
 import { useNotifications } from "../Context/chat/NotificationContext";
+import BASE_URL from "../config";
 const useFavorites = () => {
   const authContext = useContext(AuthContext);
   const { createNotification } = useNotifications();
@@ -94,7 +95,7 @@ const useFavorites = () => {
 
     const newFavoriteStatus = !favorites[id];
     const method = newFavoriteStatus ? "post" : "delete";
-    const url = `http://localhost:3000/api/v1/favorite/${
+    const url = `${BASE_URL}/api/v1/favorite/${
       newFavoriteStatus ? "like" : "unlike"
     }/${id}`;
 
@@ -131,7 +132,7 @@ const useFavorites = () => {
 
     try {
       const response = await axiosPrivate.get(
-        "http://localhost:3000/api/v1/favorite/myfavoris"
+        `${BASE_URL}/api/v1/favorite/myfavoris`
       );
       console.log("get favoris:", response)
       const favorites = response.data.data.reduce(

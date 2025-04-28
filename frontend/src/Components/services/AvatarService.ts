@@ -1,9 +1,10 @@
 import { axiosPrivate } from "../../api/auth";
+import BASE_URL from "../../config";
 
 export const saveAvatarUrlToServer = async (profilePicUrl: string) => {
     console.log("url picture", profilePicUrl);
     try {
-        const response = await axiosPrivate.post('http://localhost:3000/api/v1/profile/picture', {avatarUrl: profilePicUrl});
+        const response = await axiosPrivate.post(`${BASE_URL}/api/v1/profile/picture`, {avatarUrl: profilePicUrl});
         if (response.data.success) {
             console.log('Avatar URL updated successfully on server.');
             return true; // Indicate success

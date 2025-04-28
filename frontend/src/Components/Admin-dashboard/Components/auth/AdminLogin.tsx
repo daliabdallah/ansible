@@ -6,7 +6,7 @@ import axios from "axios";
 import { useAuth } from "../../../../Hooks/AuthProvider";
 import { decodeTokenAndGetRole } from "../../../../Hooks/decodeToken";
 import { sendVerificationCode } from "../../../services/auth/AuthService";
-
+import BASE_URL from "../../../../config";
 type LoginFormInputs = {
   email: string;
   password: string;
@@ -40,7 +40,7 @@ const AdminLogin: React.FC = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/v1/login",
+        `${BASE_URL}/api/v1/login`,
         data,
         {
           headers: { "Content-Type": "application/json" },

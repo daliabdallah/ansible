@@ -2,7 +2,7 @@ import { axiosPrivate } from "../../../api/auth";
 import Avatar from "../../../img/Avatar.png";
 import { format } from "date-fns";
 import { Message } from "../../../Types/ChatTypes";
-
+import BASE_URL from "../../../config";
 interface MessageData {
   _id: string;
   senderId: string;
@@ -14,7 +14,7 @@ interface MessageData {
 const fetchMessages = async (conversationId: string, userId: string): Promise<Message[]> => {
   try {
     const response = await axiosPrivate.get(
-      `http://localhost:3000/api/v1/message/${conversationId}`
+      `${BASE_URL}/api/v1/message/${conversationId}`
     );
 
     return response.data.data.map((msg: MessageData) => ({
@@ -36,7 +36,7 @@ const fetchMessages = async (conversationId: string, userId: string): Promise<Me
 const createMessage = async (messageData: { chatId: string; text: string }): Promise<Message> => {
   try {
     const response = await axiosPrivate.post(
-      "http://localhost:3000/api/v1/message/createMessage",
+      `${BASE_URL}/api/v1/message/createMessage`,
       messageData
     );
     console.log("create msg", response)
@@ -50,7 +50,7 @@ const createMessage = async (messageData: { chatId: string; text: string }): Pro
 const deleteMessage = async (id: string): Promise<void> => {
   try {
     const response = await axiosPrivate.delete(
-      `http://localhost:3000/api/v1/message/${id}`
+      `${BASE_URL}/api/v1/message/${id}`
     );
     console.log("delete msg:", response);
   } catch (error) {
@@ -62,7 +62,7 @@ const deleteMessage = async (id: string): Promise<void> => {
 const archiveConversation = async (conversationId: string): Promise<void> => {
   try {
     const response = await axiosPrivate.put(
-      `http://localhost:3000/api/v1/chat/${conversationId}`,
+      `${BASE_URL}/api/v1/chat/${conversationId}`,
       {
         archived: true,
       }

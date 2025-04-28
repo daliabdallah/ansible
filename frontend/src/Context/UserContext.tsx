@@ -7,6 +7,7 @@ import React, {
   useMemo,
 } from "react";
 import { axiosPrivate } from "../api/auth";
+import BASE_URL from "../config";
 
 interface UserContextProps {
   email: string | null;
@@ -46,7 +47,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({children,}) => 
         data: UserInfo;
         message: string;
         statusCode: number;
-      }>(`http://localhost:3000/api/v1/users/getUser/${userId}`);
+      }>(`${BASE_URL}/api/v1/users/getUser/${userId}`);
       console.log("User Info :", response);
 
       const userInfo = response.data.data;

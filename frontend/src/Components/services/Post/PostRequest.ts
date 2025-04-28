@@ -53,11 +53,12 @@
 // postService.ts
 
 import { axiosPrivate } from "../../../api/auth";
+import BASE_URL from "../../../config";
 
 export const getPostType = async (postId: string): Promise<string> => {
   try {
     const response = await axiosPrivate.get(
-      `http://localhost:3000/api/v1/posts/${postId}`
+      `${BASE_URL}/api/v1/posts/${postId}`
     );
     console.log("post type :", response)
     console.log("category:", response.data.data.category)

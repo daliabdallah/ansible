@@ -1,4 +1,5 @@
 import axios from "axios";
+import BASE_URL from "../config";
 
 let refreshPromise: Promise<string> | null = null;
 
@@ -9,7 +10,7 @@ let refreshPromise: Promise<string> | null = null;
             console.error("No refresh token available.");
             throw new Error("Login required");
         }
-        refreshPromise = axios.post('http://localhost:3000/api/v1/refresh', { refreshToken })
+        refreshPromise = axios.post(`${BASE_URL}/api/v1/refresh`, { refreshToken })
             .then(response => {
                 const { accessToken, refreshToken } = response.data.data;
                 sessionStorage.setItem("accessToken", accessToken);

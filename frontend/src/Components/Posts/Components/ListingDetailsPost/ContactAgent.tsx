@@ -21,6 +21,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaPhone } from "react-icons/fa"; 
 import { axiosPrivate } from "../../../../api/auth";
+import BASE_URL from "../../../../config";
 
 interface ContactAgentProps {
   FullName: string;
@@ -40,7 +41,7 @@ const ContactAgent: React.FC<ContactAgentProps> = ({
     console.log("Attempting to open a conversation for post ID:", postId);
     try {
       const response = await axiosPrivate.post(
-        "http://localhost:3000/api/v1/chat",
+        `${BASE_URL}/api/v1/chat`,
         {
           postId: postId,
         }

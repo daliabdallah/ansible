@@ -12,6 +12,7 @@ import PostCard from "../../../Components/Posts/Components/PostCard";
 
 import Breadcrumbs from "../../../Components/Util/Breadcrumbs";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import BASE_URL from "../../../config";
 
 interface QueryParams {
   category: string;
@@ -54,7 +55,7 @@ const RealEstateList: React.FC = () => {
         console.log("Sending API request with params:", params);
 
         const response = await axios.get(
-          "http://localhost:3000/api/v1/posts/all",
+          `${BASE_URL}/api/v1/posts/all`,
           { params }
         );
         console.log("API Response:", response.data);

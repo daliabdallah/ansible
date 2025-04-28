@@ -89,7 +89,7 @@ import { axiosPrivate } from "../../../../api/auth";
 import axios from "axios";
 import Avatar from "../../../../img/Avatar.png";
 import { MdCameraAlt } from "react-icons/md";
-
+import BASE_URL from "../../../../config";
 const ProfileImage: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -140,7 +140,7 @@ const ProfileImage: React.FC = () => {
 
         // Save profile picture URL to backend
         const uploadImage = await axiosPrivate.post(
-          "http://localhost:3000/api/v1/profile/uploadPicture",
+          `${BASE_URL}/api/v1/profile/uploadPicture`,
           {
             profilePicUrl: newProfilePicUrl,
           }

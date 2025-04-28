@@ -13,6 +13,7 @@ import {
   fetchUserPosts,
   deletePost,
 } from "../../services/User/Post/UserPostService";
+import BASE_URL from "../../../config";
 
 const UserPosts = () => {
   const [userPosts, setUserPosts] = useState<PostDetails[]>([]);
@@ -58,7 +59,7 @@ const UserPosts = () => {
     console.log("date to modif:", updatedPost)
     try {
       const response = await axiosPrivate.patch(
-        `http://localhost:3000/api/v1/posts/${updatedPost._id}`,
+        `${BASE_URL}/api/v1/posts/${updatedPost._id}`,
         updatedPost
       );
       console.log("save modification post :", response);

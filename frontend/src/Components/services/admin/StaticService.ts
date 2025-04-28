@@ -1,5 +1,6 @@
 
 import { axiosPrivate } from "../../../api/auth";
+import BASE_URL from "../../../config";
 
 // interface Stats {
 //   postCount: number;
@@ -39,7 +40,7 @@ export interface Statistics {
 }
 
 
-const API_URL = 'http://localhost:3000/api/v1/posts/dashboard/stats';
+const API_URL = `${BASE_URL}/api/v1/posts/dashboard/stats`;
 
 export const fetchStatistics = async (): Promise<Statistics> => {
   try {

@@ -1,10 +1,11 @@
 import axios, { AxiosResponse } from "axios";
 import { axiosPrivate } from "../../../api/auth";
+import BASE_URL from "../../../config";
 
 
 export const signUp = async (userData: any) => {
   try {
-    const response = await axios.post("http://localhost:3000/api/v1/signup", userData);
+    const response = await axios.post(`${BASE_URL}/api/v1/signup`, userData);
     return response.data;
   } catch (error) {
     throw error;
@@ -21,7 +22,7 @@ interface LoginResponse {
 
 export const loginRequest = async (email: string, password: string): Promise<LoginResponse> => {
   const response = await axios.post(
-    "http://localhost:3000/api/v1/login",
+    `${BASE_URL}/api/v1/login`,
     { email, password },
     { headers: { "Content-Type": "application/json" } }
   );
@@ -31,7 +32,7 @@ export const loginRequest = async (email: string, password: string): Promise<Log
 
 export const resetPassword = async (email: string, newPassword: string) => {
   try {
-    const response = await axios.post("http://localhost:3000/api/v1/resetPassword",
+    const response = await axios.post(`${BASE_URL}/api/v1/resetPassword`,
  {
       email: email,
       newPassword: newPassword,
@@ -45,7 +46,7 @@ export const resetPassword = async (email: string, newPassword: string) => {
 
 export const sendVerificationCode = async (email: string, reason: string) => {
   try {
-    const response = await axios.post("http://localhost:3000/api/v1/posts/sendVerifCode", { user_email: email, request_type: reason});
+    const response = await axios.post(`${BASE_URL}/api/v1/posts/sendVerifCode`, { user_email: email, request_type: reason});
     console.log('request_type', reason)
     console.log("Verification code sent", response.data);
     return response.data; 
@@ -61,7 +62,7 @@ export const verifyCode = async (
 ): Promise<AxiosResponse<any>> => {
   try {
     const response = await axios.post(
-      "http://localhost:3000/api/v1/posts/verifyCode",
+      `${BASE_URL}/api/v1/posts/verifyCode`,
       {
         user_email: email,
         verificationCode: code,
@@ -82,7 +83,7 @@ export const resendVerificationCode = async (
   ): Promise<AxiosResponse<any>> => {
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/v1/posts/sendVerifCode",
+        `${BASE_URL}/api/v1/posts/sendVerifCode`,
         { user_email: email, request_type: reason  }
       );
       console.log("Resend successful:", response.data);
@@ -96,7 +97,7 @@ export const resendVerificationCode = async (
 
 export const changePassword = async (currentPassword: string, newPassword: string) => {
   try {
-    const response = await axiosPrivate.put("http://localhost:3000/api/v1/profile/changepassword", {
+    const response = await axiosPrivate.put(`${BASE_URL}/api/v1/profile/changepassword`, {
       currentPassword,
       newPassword,
     });
@@ -108,7 +109,7 @@ export const changePassword = async (currentPassword: string, newPassword: strin
 
 export const deleteAccount = async () => {
   try {
-    const response = await axiosPrivate.delete("http://localhost:3000/api/v1/profile/deletedAccount");
+    const response = await axiosPrivate.delete(`${BASE_URL}/api/v1/profile/deletedAccount`);
     return response.data;
   } catch (error: any) {
     throw new Error(error.response?.data?.message || "Failed to delete account");

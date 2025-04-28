@@ -4,6 +4,8 @@ import axios from 'axios';
 import PostCard from '../Components/Posts/Components/PostCard';
 import { useNavigate } from "react-router-dom";
 import Pagination from '../Components/Pagination/Pagination';
+import BASE_URL from '../config';
+
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
@@ -20,7 +22,7 @@ const Result = () => {
   const postsPerPage = 8;
 
   useEffect(() => {
-    const url = `http://localhost:3000/api/v1/posts/all/search/${category}/${query}`;
+    const url = `${BASE_URL}/api/v1/posts/all/search/${category}/${query}`;
     axios.get(url)
       .then((response) => {
         setPosts(response.data);

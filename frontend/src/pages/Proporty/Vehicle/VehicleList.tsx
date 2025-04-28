@@ -14,6 +14,7 @@ import { VHPostDetails } from "../../../Types/postsDataTypes";
 import Pagination from "../../../Components/Pagination/Pagination";
 
 import Breadcrumbs from "../../../Components/Util/Breadcrumbs";
+import BASE_URL from "../../../config";
 
 interface QueryParams {
   category: string;
@@ -55,7 +56,7 @@ const VehiculeList: React.FC = () => {
         console.log("Sending API request with params:", params);
 
         const response = await axios.get(
-          "http://localhost:3000/api/v1/posts/all",
+          `${BASE_URL}/api/v1/posts/all`,
           { params }
         );
         console.log("API Response:", response.data);

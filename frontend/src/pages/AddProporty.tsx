@@ -20,6 +20,7 @@ import StepSixVH from '../Components/Forms/VehicleSteps/StepSixVH';
 import StepOne from '../Components/Forms/CommonSteps/StepOne';
 import StepTwoRE from '../Components/Forms/RealEstateSteps/StepTwoRE';
 import StepThreeRE from '../Components/Forms/RealEstateSteps/StepThreeRE';
+import BASE_URL from '../config';
 
 
 
@@ -99,7 +100,7 @@ const AddProporty: React.FC = () => {
 
    try {
      const response = await axiosPrivate.post(
-       "http://localhost:3000/api/v1/posts/",
+       `${BASE_URL}/api/v1/posts/`,
        data
      );
      console.log(response.data);

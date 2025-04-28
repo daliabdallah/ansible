@@ -7,6 +7,7 @@ import PostCard from "../../../Components/Posts/Components/PostCard";
 import useFavorites from "../../../Hooks/useFavorites";
 import axios from "axios";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import BASE_URL from "../../../config";
 
 const PropertyListing = () => {
   const { type } = useParams();
@@ -24,7 +25,7 @@ const PropertyListing = () => {
       try {
         console.log("Sub-Category:", type);
         const response = await axios.get(
-          `http://localhost:3000/api/v1/posts/all`,
+          `${BASE_URL}/api/v1/posts/all`,
           {
             params: { subCategory: type },
           }

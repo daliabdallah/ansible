@@ -1,5 +1,6 @@
 import { axiosPrivate } from "../../../api/auth";
 import axios, { AxiosResponse } from "axios";
+import BASE_URL from "../../../config";
 
 export interface Address {
   city: string;
@@ -16,7 +17,7 @@ export interface UserEditableFields {
 
 export const createReclamation = async (data: any) => {
   const response = await axiosPrivate.post(
-    "http://localhost:3000/api/v1/claim/createClaim",
+    `${BASE_URL}/api/v1/claim/createClaim`,
     data
   );
   console.log(response)
@@ -29,7 +30,7 @@ export const createReclamation = async (data: any) => {
 export const initiateEmailChange = async (newEmail: string): Promise<AxiosResponse<any>> => {
   try {
     const response = await axiosPrivate.post(
-      "http://localhost:3000/api/v1/posts/sendVerifCode",
+      `${BASE_URL}/api/v1/posts/sendVerifCode`,
       { user_email: newEmail, request_type: "profileSettings" }
     );
     console.log(response)
@@ -45,7 +46,7 @@ export const initiateEmailChange = async (newEmail: string): Promise<AxiosRespon
 export const saveUserProfile = async (user: UserEditableFields): Promise<AxiosResponse<any>> => {
   try {
     const response = await axiosPrivate.put(
-      "http://localhost:3000/api/v1/profile/updateProfile",
+      `${BASE_URL}/api/v1/profile/updateProfile`,
       user
     );
     console.log(response)
@@ -58,7 +59,7 @@ export const saveUserProfile = async (user: UserEditableFields): Promise<AxiosRe
 
 
 export const fetchFavoriteListings = async () => {
-  const response = await axiosPrivate.get("http://localhost:3000/api/v1/favorite/myfavoris");
+  const response = await axiosPrivate.get(`${BASE_URL}/api/v1/favorite/myfavoris`);
   console.log("favorite response:", response)
   return response.data;
 };
@@ -66,7 +67,7 @@ export const fetchFavoriteListings = async () => {
 
 export const fetchUserInfo = async () => {
   try {
-    const response = await axiosPrivate.get('http://localhost:3000/api/v1/profile/myProfile'); 
+    const response = await axiosPrivate.get(`${BASE_URL}/api/v1/profile/myProfile`); 
     return response.data;
   } catch (error) {
     console.error('Error fetching user info:', error);

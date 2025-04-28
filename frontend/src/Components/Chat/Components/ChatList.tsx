@@ -190,7 +190,7 @@ const ChatList: React.FC = () => {
     const fetchChats = async () => {
       try {
         const response = await axiosPrivate.get<{ data: Chat[] }>(
-          "http://localhost:3000/api/v1/chat/userChat"
+          `${BASE_URL}/api/v1/chat/userChat`
         );
         const chatData = response.data.data;
 

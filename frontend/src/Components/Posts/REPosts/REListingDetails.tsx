@@ -68,7 +68,7 @@ const REListingDetails: React.FC = () => {
 
     try {
       const response = await axiosPrivate.post(
-        "http://localhost:3000/api/v1/chat",
+        `${BASE_URL}/api/v1/chat`,
         {
           postId: id,
         }

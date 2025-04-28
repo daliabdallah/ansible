@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { axiosPrivate } from "../../api/auth";
 import { useAuth } from "../../Hooks/AuthProvider";
 import { getPostType } from "../../Components/services/Post/PostRequest";
+import BASE_URL from "../../config";
 
 interface Notification {
   _id?: string;
@@ -53,7 +54,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
   const fetchUserNotifications = useCallback(async () => {
     try {
       const response = await axiosPrivate.get(
-        "http://localhost:3000/api/v1/notifications/userNotification",
+        `${BASE_URL}/api/v1/notifications/userNotification`,
         {
           params: {
             type: [
@@ -86,7 +87,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
   const fetchAdminNotifications = useCallback(async () => {
     try {
       const response = await axiosPrivate.get(
-        "http://localhost:3000/api/v1/notifications/userNotification",
+        `${BASE_URL}/api/v1/notifications/userNotification`,
         { params: { type: ["NEW_POST_TO_CONTROL", "NEW_RECLAMATION",] } }
       );
       console.log("Get Notif :", response)
@@ -110,7 +111,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
     async (notificationData: Notification) => {
       try {
         const response = await axiosPrivate.post(
-          "http://localhost:3000/api/v1/notifications/createNotification",
+          `${BASE_URL}/api/v1/notifications/createNotification`,
           notificationData
         );
         console.log("Creation notif:", response)
@@ -132,7 +133,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
       if (!notification.isRead) {
         try {
           const response = await axiosPrivate.patch(
-            `http://localhost:3000/api/v1/notifications/${notification._id}`
+            `${BASE_URL}/api/v1/notifications/${notification._id}`
           );
 
           console.log("Response:", response);

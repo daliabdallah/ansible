@@ -1,6 +1,7 @@
 // api/services/userService.ts
 
 import { axiosPrivate } from "../../../api/auth";
+import BASE_URL from "../../../config";
 
 interface User {
   id: string;
@@ -34,7 +35,7 @@ interface Post {
 export const fetchUserDetailsAndPosts = async (userId: string): Promise<{ user: User, posts: Post[] }> => {
   try {
     const [userDataResponse, userPostsResponse] = await Promise.all([
-      axiosPrivate.get(`http://localhost:3000/api/v1/users/getUser/${userId}`),
+      axiosPrivate.get(`${BASE_URL}/api/v1/users/getUser/${userId}`),
       axiosPrivate.get(`/api/v1/users/${userId}/posts`),
     ]);
 

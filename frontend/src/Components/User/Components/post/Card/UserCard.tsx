@@ -3,6 +3,7 @@ import { axiosPrivate } from "../../../../../api/auth";
 import Card from "../../../../Admin-dashboard/Components/Card";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import BASE_URL from "../../../../../config";
 
 
 interface Address {
@@ -58,7 +59,7 @@ const UserCard: React.FC<PostCardProps> = ({
     const newStatus = isAvailable ? "Unavailable" : "Available";
     try {
       const response = await axiosPrivate.patch(
-        `http://localhost:3000/api/v1/posts/${postId}`,
+        `${BASE_URL}/api/v1/posts/${postId}`,
         { State: newStatus }
       );
       console.log("Response change the state:", response);

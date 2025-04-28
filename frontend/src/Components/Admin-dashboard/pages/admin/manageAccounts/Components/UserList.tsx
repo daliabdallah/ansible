@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { axiosPrivate } from "../../../../../../api/auth";
 import Avatar from "../../../../../../img/Avatar.png";
 import UserInfoModal from "../../../../../Modals/User/UserInfoModal";
-
+import BASE_URL from "../../../../../../config";
 interface User {
   id: string;
   name: string;
@@ -22,7 +22,7 @@ const ManageAccounts: React.FC = () => {
     const fetchUsers = async () => {
       try {
         const response = await axiosPrivate.get(
-          "http://localhost:3000/api/v1/users/all"
+          `${BASE_URL}/api/v1/users/all`
         );
         console.log(response);
 
@@ -60,12 +60,12 @@ const ManageAccounts: React.FC = () => {
       if (newStatus) {
         console.log("userId:", userId);
         response = await axiosPrivate.post(
-          `http://localhost:3000/api/v1/users/blockUser/${userId}`
+          `${BASE_URL}/api/v1/users/blockUser/${userId}`
         );
         console.log(response);
       } else {
         response = await axiosPrivate.delete(
-          `http://localhost:3000/api/v1/users/unblockUser/${userId}`
+          `${BASE_URL}/api/v1/users/unblockUser/${userId}`
         );
         console.log(response);
       }
@@ -94,7 +94,7 @@ const ManageAccounts: React.FC = () => {
 
     try {
       const response = await axiosPrivate.delete(
-        `http://localhost:3000/api/v1/users/${userId}`
+        `${BASE_URL}/api/v1/users/${userId}`
       );
       console.log(response);
       setUsers(users.filter((user) => user.id !== userId));
