@@ -56,11 +56,11 @@ const RealEstateTypes: React.FC = () => {
     
   return (
     <div>
-        <div className="mx-auto px-4  md:px-8 max-w-screen-xl">
+        <div className="min-h-screen mx-auto px-4  md:px-8 max-w-screen-xl">
             <div className="text-center text-pretty	 pt-10 mx-auto mb-5" style={{ maxWidth: '600px' }}>
                 <h1 className="text-4xl font-bold pt-16 pb-8">Categories</h1>
                 <p className="text-gray-800 pb-4">
-                    From cozy apartments to luxury villas, find your perfect property match for living or investment.
+                  Des appartements confortables aux villas de luxe, trouvez la propriété idéale pour y vivre ou investir.
                 </p>
             </div>
 

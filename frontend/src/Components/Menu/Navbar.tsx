@@ -76,7 +76,9 @@ const Navbar: React.FC = () => {
   }, [isAuthenticated]);
 
   return (
+    
     <div className="mx-auto w-full mx-4 h-20 flex justify-between items-center max-w-screen-xl">
+      
       <div className="flex flex-1 items-center gap-2 py-1">
         <img src={logo5} alt="logo" className="w-22 h-14" />
         {/* <p className="text-2xl font-bold text-yellow-500">Lahbaz</p> */}

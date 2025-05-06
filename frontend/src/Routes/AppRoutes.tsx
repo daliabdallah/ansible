@@ -33,6 +33,7 @@ import EditVHPost from "../Components/User/Components/post/EditPosts/EditVHPost"
 
 import ChatWrapper from "../Components/Chat/Components/ChatWrapper"
 import ChatLayout from "../Components/Chat/Components/ChatLayout";
+import AgencesPage from "../Components/User/pages/AgencesPages";
 
 
 function AppRoutes () {
@@ -41,6 +42,7 @@ function AppRoutes () {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="/:category/:query" element={<Result />} />
+        <Route path="/agences" element={<AgencesPage />} />
         <Route path="/real-estate-home" element={<RealEstateHome />} />
         <Route path="/real-estate/type" element={<RealEstateTypes />} />
         <Route path="/real-estate/list" element={<RealEstateList />} />
