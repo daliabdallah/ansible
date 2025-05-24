@@ -1,63 +1,54 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
-import Avatar from "../../img/Avatar.png";
 import SideBar from "./SideBar";
 import Navbar from "./Navbar";
-import TopBanner from "./TopBanner"; // Import the new component
+import TopBanner from "./TopBanner";
 
 const MenuBar: React.FC = () => {
   const [nav, setNav] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
 
   const handleNav = () => {
-    setNav((prevNav) => !prevNav);
+    setNav(!nav);
+    // Disable body scroll when sidebar is open
+    document.body.style.overflow = nav ? 'visible' : 'hidden';
   };
 
-  const closeNav = () => setNav(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const closeNav = () => {
+    setNav(false);
+    document.body.style.overflow = 'visible';
+  };
 
   return (
-    <div className="fixed w-full z-10">
-      {/* Use the TopBanner component */}
+    <div className="fixed w-full z-10 top-0 left-0 bg-white shadow-sm">
       <TopBanner />
       
-      {/* Navbar container */}
-      <div
-        className={`transition-all duration-300 ${
-          isScrolled ? "bg-white shadow-lg" : "bg-transparent"
-        }`}
-      >
-        <div className="mx-4 h-2O flex justify-between items-center text-black font-medium">
-          <Navbar />
+      <div className="container mx-auto px-4 h-20 flex justify-between items-center">
+        <Navbar />
 
-          <div onClick={handleNav} className="block md:hidden">
-            {nav ? (
-              <AiOutlineClose className="text-yellow-500" size={25} />
-            ) : (
-              <AiOutlineMenu className="text-yellow-500 font-bold" size={25} />
-            )}
-          </div>
-          <div
-            className={
-              nav
-                ? "fixed left-0 top-0 z-50 w-[60%] h-full border-r border-r-gray-900 bg-white ease-in-out duration-500"
-                : "ease-in-out duration-500 fixed left-[-100%]"
-            }
-          >
-            <SideBar closeNav={closeNav} />
-          </div>
-        </div>
+        {/* Mobile Menu Toggle Button */}
+        <button 
+          onClick={handleNav}
+          className="block md:hidden text-yellow-500 focus:outline-none z-50"
+          aria-label="Toggle menu"
+        >
+          {nav ? <AiOutlineClose size={25} /> : <AiOutlineMenu size={25} />}
+        </button>
+
+        {/* Mobile Sidebar Overlay */}
+        {nav && (
+          <>
+            {/* Dark overlay background */}
+            <div 
+              className="fixed inset-0 bg-black bg-opacity-50 z-40"
+              onClick={closeNav}
+            />
+            
+            {/* Sidebar panel */}
+            <div className="fixed top-0 left-0 h-full w-3/4 max-w-sm bg-white z-50 shadow-xl transform transition-transform duration-300 ease-in-out">
+              <SideBar closeNav={closeNav} />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

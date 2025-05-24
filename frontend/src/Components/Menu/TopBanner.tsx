@@ -22,7 +22,7 @@ const TopBanner: React.FC = () => {
     <div className="w-full bg-[#219EBC] text-white py-2 px-4">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Welcome text */}
-        <div className="text-sm">Bienvenue è Lahbazi</div>
+        <div className="text-sm">Bienvenue à Lahbazi</div>
         
         {/* Right side buttons */}
         <div className="flex items-center space-x-4">

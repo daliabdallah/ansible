@@ -1,30 +1,28 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
-import Slider from 'react-slick'; 
-
+import Slider from 'react-slick';
+import RealEstateTypes from './Proporty/RealEstate/RealEstateType';
+import VehiculeType from './Proporty/Vehicle/VehicleType';
+// Import your images
 import Carousel3 from '../img/Carousel3.jpg';
 import Carousel4 from '../img/Carousel4.jpg';
 import Carousel5 from '../img/Carousel5.jpg';
 import Carousel6 from '../img/Carousel6.jpg';
 import AutoCarousel1 from '../img/AutoCarousel1.jpg';
-import AutoCarousel5 from '../img/AutoCarousel5.jpg';
 import AutoCarousel3 from '../img/AutoCarousel3.jpg';
 import AutoCarousel4 from '../img/AutoCarousel4.jpg';
+import AutoCarousel5 from '../img/AutoCarousel5.jpg';
 
 import HomeREPostsForSell from '../Components/Posts/REPosts/HomeREForSell';
 
 const Home: React.FC = () => {
-  const Homeslides = [
+  const allSlides = [
     Carousel6,
     Carousel3,
     Carousel4,
-    Carousel5
-  ];
-
-  const Autoslides = [
+    Carousel5,
     AutoCarousel5,
     AutoCarousel3,
     AutoCarousel1,
@@ -39,103 +37,136 @@ const Home: React.FC = () => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
+    arrows: false,
+    fade: true
   };
 
   return (
-    <div>
-      <div className="flex flex-col md:flex-row justify-center items-center mx-auto md:px-8 max-w-screen-xl min-h-[700px] py-8 px-4">
-        <div className="order-2 md:order-1 w-full md:w-1/2 lg:w-1/4 xl:w-1/3 flex flex-col items-center justify-center space-y-4 pr-8">
-          <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800">
-          Trouvez la maison parfaite pour vivre avec votre famille
-          </h1>
-          <p className="text-base md:text-lg text-center text-gray-600">
-          Que vous souhaitiez acheter une nouvelle maison, chercher un appartement confortable
-           à louer ou envisager de vendre votre propriété, nous vous proposons des solutions 
-           personnalisées pour vous accompagner tout au long de votre parcours immobilier. Trouvez
-            l’espace parfait qui vous fera sentir chez vous.
-          </p>
-          <Link to={"/real-estate-home"} className="btn bg-yellow-500 hover:bg-yellow-400 text-white sm:btn-sm md:btn-md lg:btn-lg">
-            Commencer
-          </Link>
-        </div>
-
-        <div className="order-1 md:order-2 w-full md:w-1/2 lg:w-3/4 xl:w-2/3 mb-8 md:pt-4 md:mb-0">
-          <Slider {...settings}>
-            {Homeslides.map((slide, index) => (
-              <div key={index} className="w-full flex justify-center items-center">
-                <img src={slide} alt={`Slide ${index}`} className="w-full object-cover h-[500px] pt-10" />
+    <div className="bg-gray-50 pt-20"> {/* Added pt-20 for navbar spacing */}
+      
+      {/* Full-width Hero Carousel with negative margin */}
+      <div className="relative h-[70vh] w-full overflow-hidden -mt-20"> {/* -mt-20 to compensate */}
+        <Slider {...settings} className="h-full">
+          {allSlides.map((slide, index) => (
+            <div key={index} className="relative h-[70vh] w-full">
+              <img 
+                src={slide} 
+                alt={`Slide ${index}`} 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="text-center px-4 max-w-4xl">
+                  <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
+                    {index < 4 ? 'Trouvez votre maison idéale' : 'Découvrez votre prochain véhicule'}
+                  </h1>
+                  <p className="text-lg md:text-xl text-white mb-8">
+                    {index < 4 
+                      ? 'Des solutions immobilières adaptées à vos besoins' 
+                      : 'Une large sélection de véhicules pour tous les budgets'}
+                  </p>
+                  <Link 
+                    to={index < 4 ? "/real-estate-home" : "/vehicle-home"} 
+                    className="inline-block bg-yellow-500 hover:bg-yellow-400 text-white font-bold py-3 px-8 rounded-lg transition duration-300"
+                  >
+                    Commencer
+                  </Link>
+                </div>
               </div>
-            ))}
-          </Slider>
-        </div>
+            </div>
+          ))}
+        </Slider>
       </div>
-      
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>
-      {/* <h2 className="text-2xl font-semibold text-center text-gray-700 my-4">Nos Categories</h2> */}
-      
-      <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex justify-between items-center my-4">
-          <h3 className="text-xl font-bold text-gray-800">Propriétés à Vendre</h3>
-          <Link to="/real-estate/posts-for-sell" className="text-blue-400 hover:underline">Voir Plus</Link>
-        </div>
-        <HomeREPostsForSell category="realEstate" action="sell" />
-      </div>
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>
-      {/* <h2 className="text-2xl font-semibold text-center text-gray-700 my-4">Nos Categories</h2> */}
-      
-      <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex justify-between items-center my-4">
-          <h3 className="text-xl font-bold text-gray-800">Propriétés à Louer</h3>
-          <Link to="/real-estate/posts-for-rent" className="text-blue-400 hover:underline">Voir Plus</Link>
-        </div>
-        <HomeREPostsForSell category="realEstate" action="rent" />
-      </div>
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>      
-      <div className="flex flex-col md:flex-row justify-center items-center mx-auto md:px-8 max-w-screen-xl min-h-[700px] py-8 px-4">
-        <div className="w-full md:w-1/2 lg:w-3/4 xl:w-2/3 mb-8 md:mb-0 pr-8">
-          <Slider {...settings}>
-            {Autoslides.map((slide, index) => (
-              <div key={index} className="w-full flex justify-center items-center">
-                <img src={slide} alt={`Slide ${index}`} className="w-full object-cover h-[500px]" />
-              </div>
-            ))}
-          </Slider>
-        </div>
-            
-        <div className="w-full md:w-1/2 lg:w-1/4 xl:w-1/3 flex flex-col items-center justify-center space-y-4 pr-8">
-          <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-center text-gray-800">
-          Trouvez l'expérience automobile idéale.
 
-          </h1>
-          <p className="text-base md:text-lg text-center text-gray-600">
-          Que vous cherchiez à acheter une nouvelle voiture, à louer un véhicule
-           pour votre prochaine aventure ou à vendre votre voiture actuelle, nous 
-           sommes là pour vous. Découvrez notre large gamme d’options automobiles
-            adaptées à votre style de vie et à vos besoins.
-          </p>
-          <Link to={"/vehicle-home"} className="btn bg-yellow-500 hover:bg-yellow-400 text-white sm:btn-sm md:btn-md lg:btn-lg">
-            Commencer
-          </Link>
-        </div>
-        
+      {/* Main Content - No need for extra padding here */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Real Estate Section */}
+        <section className="mb-16">
+          <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
+            <div className="md:w-1/2">
+              <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                Trouvez la maison parfaite pour votre famille
+              </h2>
+              <p className="text-gray-600 mb-6">
+                Que vous souhaitiez acheter une nouvelle maison, chercher un appartement confortable
+                à louer ou envisager de vendre votre propriété, nous vous proposons des solutions 
+                personnalisées pour vous accompagner tout au long de votre parcours immobilier.
+              </p>
+              <Link 
+                to="/real-estate-home" 
+                className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300"
+              >
+                Explorer l'immobilier
+              </Link>
+            </div>
+            <div className="md:w-1/2 grid grid-cols-2 gap-4">
+              <img src={Carousel3} alt="House 1" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={Carousel4} alt="House 2" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={Carousel5} alt="House 3" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={Carousel6} alt="House 4" className="rounded-lg shadow-md h-48 w-full object-cover" />
+            </div>
+          </div>
+          <RealEstateTypes />
+          <div className="mb-8">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-2xl font-bold text-gray-800">Propriétés à Vendre</h3>
+              <Link to="/real-estate/posts-for-sell" className="text-blue-600 hover:underline">Voir Plus</Link>
+            </div>
+            <HomeREPostsForSell category="realEstate" action="sell" />
+          </div>
+
+          <div className="mb-8">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-2xl font-bold text-gray-800">Propriétés à Louer</h3>
+              <Link to="/real-estate/posts-for-rent" className="text-blue-600 hover:underline">Voir Plus</Link>
+            </div>
+            <HomeREPostsForSell category="realEstate" action="rent" />
+          </div>
+        </section>
+
+        {/* Vehicles Section */}
+        <section>
+          <div className="flex flex-col md:flex-row-reverse items-center gap-8 mb-12">
+            <div className="md:w-1/2">
+              <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                Trouvez l'expérience automobile idéale
+              </h2>
+              <p className="text-gray-600 mb-6">
+                Que vous cherchiez à acheter une nouvelle voiture, à louer un véhicule
+                pour votre prochaine aventure ou à vendre votre voiture actuelle, nous 
+                sommes là pour vous avec une large gamme d'options automobiles.
+              </p>
+              <Link 
+                to="/vehicle-home" 
+                className="inline-block bg-yellow-500 hover:bg-yellow-400 text-white font-medium py-2 px-6 rounded-lg transition duration-300"
+              >
+                Explorer les véhicules
+              </Link>
+            </div>
+            <div className="md:w-1/2 grid grid-cols-2 gap-4">
+              <img src={AutoCarousel1} alt="Car 1" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={AutoCarousel3} alt="Car 2" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={AutoCarousel4} alt="Car 3" className="rounded-lg shadow-md h-48 w-full object-cover" />
+              <img src={AutoCarousel5} alt="Car 4" className="rounded-lg shadow-md h-48 w-full object-cover" />
+            </div>
+          </div>
+          <VehiculeType />
+          <div className="mb-8">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-2xl font-bold text-gray-800">Voitures à Vendre</h3>
+              <Link to="/vehicles/posts-for-sell" className="text-blue-600 hover:underline">Voir Plus</Link>
+            </div>
+            <HomeREPostsForSell category="vehicle" action="sell" />
+          </div>
+
+          <div className="mb-8">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-2xl font-bold text-gray-800">Voitures à Louer</h3>
+              <Link to="/vehicles/posts-for-rent" className="text-blue-600 hover:underline">Voir Plus</Link>
+            </div>
+            <HomeREPostsForSell category="vehicle" action="rent" />
+          </div>
+        </section>
       </div>
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>
-      <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex justify-between items-center my-4">
-          <h3 className="text-xl font-bold text-gray-800">Voitures à Vendre</h3>
-          <Link to="/vehicles/posts-for-sell" className="text-blue-400 hover:underline">Voir Plus</Link>
-        </div>
-        <HomeREPostsForSell category="vehicle" action="sell" />
-      </div>
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>     
-      <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex justify-between items-center my-4">
-          <h3 className="text-xl font-bold text-gray-800">Voitures à Louer</h3>
-          <Link to="/vehicles/posts-for-rent" className="text-blue-400 hover:underline">Voir Plus</Link>
-        </div>
-        <HomeREPostsForSell category="vehicle" action="rent" />
-      </div>
-      <div className="border-t-2 border-gray-300 my-8 mx-auto max-w-screen-xl"></div>     
     </div>
   );
 }

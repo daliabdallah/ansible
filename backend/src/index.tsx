@@ -49,11 +49,9 @@
     });
   });
  
-  server.listen(port, () => {
-      Logger.info(`server running on port : ${port}`);
-    })
-    .on("error", (e: any) => Logger.error(e));
-    
+  server.listen(Number(port), '0.0.0.0', () => {
+    Logger.info(`server running on http://0.0.0.0:${port}`);
+  });
     
 
 /*import Logger from './core/Logger';
