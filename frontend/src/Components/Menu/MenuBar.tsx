@@ -25,14 +25,13 @@ const MenuBar: React.FC = () => {
       <div className="container mx-auto px-4 h-20 flex justify-between items-center">
         <Navbar />
 
-        {/* Mobile Menu Toggle Button */}
-        <button 
-          onClick={handleNav}
-          className="block md:hidden text-yellow-500 focus:outline-none z-50"
-          aria-label="Toggle menu"
-        >
-          {nav ? <AiOutlineClose size={25} /> : <AiOutlineMenu size={25} />}
-        </button>
+        {/* <div onClick={handleNav} className="block md:hidden">
+          {nav ? (
+            <AiOutlineClose className="text-yellow-500" size={25} />
+          ) : (
+            <AiOutlineMenu className="text-yellow-500 font-bold	" size={25} />
+          )}
+        </div> */}
 
         {/* Mobile Sidebar Overlay */}
         {nav && (
@@ -44,9 +43,9 @@ const MenuBar: React.FC = () => {
             />
             
             {/* Sidebar panel */}
-            <div className="fixed top-0 left-0 h-full w-3/4 max-w-sm bg-white z-50 shadow-xl transform transition-transform duration-300 ease-in-out">
+            {/* <div className="fixed top-0 left-0 h-full w-3/4 max-w-sm bg-white z-50 shadow-xl transform transition-transform duration-300 ease-in-out">
               <SideBar closeNav={closeNav} />
-            </div>
+            </div> */}
           </>
         )}
       </div>
