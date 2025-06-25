@@ -28,9 +28,9 @@ console.log("tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt")
   //const baseUrl = 'http://localhost:3000/images/profile/';
   //const avatarUrl = baseUrl + 'images/' + req.file.filename;
   //const avatarUrl = req.file.filename;
-  //const baseUrl = 'http://localhost:3000/'; 
+  //const baseUrl = 'http://localhost:3000/';
   //const avatarUrl =  `images/profile/${req.file.filename}`; /*baseUrl +*/// req.file.path;
-  
+
   /*user.profilePicUrl = avatarUrl;//req.file?.path
   await UserRepo.updateInfo(user);
 
@@ -53,7 +53,7 @@ export const saveProfilePicture = asyncHandler(async (req: ProtectedRequest, res
 
 
 export const getMyProfile = asyncHandler(async (req: ProtectedRequest, res) => {
-  const user = await UserRepo.findProfileById(req.user._id);   
+  const user = await UserRepo.findProfileById(req.user._id);
   if (!user) throw new BadRequestError('User not registered');
   return new SuccessResponse('success', _.pick(user, ['firstname','lastname','email', 'profilePicUrl'])).send(res);
 });
@@ -79,7 +79,7 @@ export const changePassword = asyncHandler(async (req: ProtectedRequest, res) =>
   console.log('Hashed New Password:', hashedNewPassword);
   // Update user's password with the new hashed password
   user.password = hashedNewPassword;
-  
+
   // Save the updated user profile
   await UserRepo.updateInfo(user);
   return new SuccessResponse(
@@ -92,16 +92,16 @@ export const updateProfile = asyncHandler(async (req: ProtectedRequest, res) => 
   //const user = await UserRepo.findProfileById(req.user._id);
   const user = req.user;
   //if (!user) throw new BadRequestError('User not registered');
- 
+
   if (req.body.firstname) user.firstname = req.body.firstname;
   if (req.body.lastname) user.lastname = req.body.lastname;
   if (req.body.email) user.email = req.body.email;
   if (req.body.profilePicUrl) user.profilePicUrl = req.body.profilePicUrl;
-  
+
   if (req.body.Address) {
     user.Address = req.body.Address;
   }
-  
+
 
   await UserRepo.updateInfo(user);
   return new SuccessResponse(
@@ -111,7 +111,7 @@ export const updateProfile = asyncHandler(async (req: ProtectedRequest, res) => 
 });
 
 export const deleteProfile = asyncHandler(async (req: ProtectedRequest, res: Response) => {
-  
+
     const user = await UserRepo.findProfileById(req.user._id);
     if (!user) {
       throw new BadRequestError('User not found');
@@ -123,5 +123,3 @@ export const deleteProfile = asyncHandler(async (req: ProtectedRequest, res: Res
       delatedacount,
     ).send(res);
 });
-
- 
