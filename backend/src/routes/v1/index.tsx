@@ -10,10 +10,13 @@ import claim from './claim/claim';
 import notification from './notification/notification';
 import googleAccess from  './access/googleAccess';
 import facebookAccess from  './access/facebookAccess';
+import agence from './user/agence';
+
 
 const router = express.Router();
 
 router.use('/posts', posts);
+router.use('/agence',agence);
 router.use('/', access);
 router.use('/', googleAccess );
 router.use('/', facebookAccess );

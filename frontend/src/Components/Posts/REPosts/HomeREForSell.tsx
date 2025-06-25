@@ -128,7 +128,7 @@ const HomeREPostsForSell: React.FC<HomeREPostsForSellProps> = ({
 
   return (
     <div className="pt-24 text-center">
-      <div className="flex flex-wrap items-center justify-center mx-2">
+      <div className="flex flex-wrap items-start justify-start mx-2">
         {currentListings.map((listing) => {
           if (!listing.Image) return null;
 

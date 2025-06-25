@@ -7,6 +7,7 @@ import UserRepo from "../database/repository/UserRepos";
 import asyncHandler from "../helpers/asyncHandler";
 import _ from 'lodash';
 
+import { Request, Response } from 'express';
 export const getAllUsers = asyncHandler(async (req: ProtectedRequest, res) => {
     const { page, perPage, deleted } = req.query;
     const options = {
@@ -24,6 +25,29 @@ export const getAllUsers = asyncHandler(async (req: ProtectedRequest, res) => {
         docs,
         meta
       }).send(res);
+});
+
+
+export const getAllAgences = asyncHandler(async (req: Request, res:Response) => {
+  
+  const { page, perPage, deleted } = req.query;
+
+  const options = {
+    page: parseInt(page as string, 10) || 1,
+    limit: parseInt(perPage as string, 20) || 20,
+  };
+
+  const query = {
+    ...req.query,
+    type: 'agence',
+  };
+
+  const users = await UserRepo.findAll(options, query, {
+    isPaging: true,
+    deleted: deleted == 'true',
+  });
+
+  new SuccessResponse('Agence users returned successfully', users).send(res);
 });
 
 export const getUser = asyncHandler(async (req: ProtectedRequest, res) => {

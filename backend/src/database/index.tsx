@@ -3,7 +3,9 @@ import Logger from '../core/Logger';
 import { db } from '../config';
 
 // Build the connection string
+
 const dbURI = `mongodb://samer:samer@localhost:27017/samer?authSource=samer`;
+
 Logger.debug(dbURI);
 
 // Create the database connection

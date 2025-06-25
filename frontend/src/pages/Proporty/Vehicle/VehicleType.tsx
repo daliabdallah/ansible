@@ -1,20 +1,16 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
-import car from '../../../img/Car.png'
-import voitureMusclee from '../../../img/voitureMusclee.png'
-import truck from "../../../img/truck.png"
-import livraison from "../../../img/livraison.png";
+import { Link } from 'react-router-dom';
 
+import voitureMusclee from '../../../img/voitureMusclee.png';
 import moto from "../../../img/moto.png";
-
-
-
+import livraison from "../../../img/livraison.png";
+import truck from "../../../img/truck.png";
 
 type PropertyType = {
-    id: number;
-    name: string;
-    icon: string;
-    path: string;
+  id: number;
+  name: string;
+  icon: string;
+  path: string;
 };
 
 const propertyTypes: PropertyType[] = [
@@ -42,37 +38,51 @@ const propertyTypes: PropertyType[] = [
     icon: truck,
     path: "/property/vehicle/type/Autres",
   },
-  
 ];
 
 const VehiculeType: React.FC = () => {
-    
   return (
-    <div className="mx-auto px-4  md:px-8 max-w-screen-xl">
-        <div className="text-center text-pretty	 pt-10 mx-auto mb-5" style={{ maxWidth: '600px' }}>
-            <h1 className="text-4xl font-bold pt-16 pb-8">Catégories</h1>
-            <p className="text-gray-800 pb-4">
-            Des voitures économiques aux véhicules de luxe, trouvez votre voiture idéale pour la conduite ou l'investissement.
-            </p>
+    <div className="bg-gray-50 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Explorez Nos Véhicules
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Des voitures économiques aux camions utilitaires, trouvez votre véhicule idéal.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 items-center justify-center lg:grid-cols-2 gap-4 mb-16">
-            {propertyTypes.map(({ id, name, icon, path }) => (
-                <div key={id} className="transition duration-500 ease-in-out transform hover:-translate-y-1 hover:scale-105">
-                    <Link  to={path} className="block bg-amber-300 text-center rounded p-3">
-                        <div className="rounded p-1">
-                            <div className="mb-3">
-                                <img className="mx-auto" src={icon} alt="Icon" />
-                            </div>
-                            <h6 className="text-lg font-semibold">{name}</h6>
-                        </div>
-                    </Link>
+        {/* Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {propertyTypes.map(({ id, name, icon, path }) => (
+            <Link
+              key={id}
+              to={path}
+              className="w-full group block overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+            >
+              <div className="p-8 flex flex-col items-center text-center">
+                <div className="mb-6">
+                  <div className="flex items-center justify-center w-24 h-24 rounded-full bg-amber-50 group-hover:bg-amber-100 transition-colors duration-300">
+                    <img
+                      src={icon}
+                      alt={name}
+                      className="w-14 h-14 object-contain"
+                    />
+                  </div>
                 </div>
-            ))}
+                <h3 className="text-xl font-semibold text-gray-800 group-hover:text-amber-600 transition-colors duration-300">
+                  {name}
+                </h3>
+              </div>
+              <div className="h-1 w-full bg-transparent group-hover:bg-amber-400 transition-all duration-300"></div>
+            </Link>
+          ))}
         </div>
+      </div>
     </div>
-        
-    );
+  );
 };
 
 export default VehiculeType;

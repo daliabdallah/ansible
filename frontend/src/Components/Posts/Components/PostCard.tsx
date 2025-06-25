@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { axiosPrivate } from "../../../api/auth";
-import Card from "../../Admin-dashboard/Components/Card";
 import { IoHeartOutline, IoHeart } from "react-icons/io5";
-import { Carousel } from "react-responsive-carousel";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
+import { FaEdit, FaTrash, FaCheck, FaTimes } from "react-icons/fa";
 
 interface Address {
   city: string;
@@ -82,7 +80,6 @@ const PostCard: React.FC<PostCardProps> = ({
       await axiosPrivate.put(`/api/posts/${postId}/status`, {
         status: newStatus,
       });
-
       setIsAvailable(!isAvailable);
       if (onModifyState) {
         onModifyState(newStatus);
@@ -92,143 +89,136 @@ const PostCard: React.FC<PostCardProps> = ({
     }
   };
 
-  const { path, primaryImage } = Image;
-
-  const allImages = [
-    primaryImage,
-    ...path.filter((image) => image !== primaryImage),
-  ];
-
   const displayPrice =
     action === "rent" ? `${price} TND/${rentDuration}` : `${price} TND`;
 
   return (
-    <div
-      className="w-full sm:w-1/2 lg:w-1/4 md:w-1/3 p-2"
+    <div 
+      className="w-full sm:w-1/3 lg:w-1/4 xl:w-1/5 p-2 transition-transform duration-200 hover:scale-[1.02]"
       onClick={onCardClick}
     >
-      <Card extra={`flex flex-col w-full h-full !p-4 bg-white ${extra || ""}`}>
-        <div className="relative w-full">
-          <Carousel showArrows={true} showThumbs={false} showStatus={false}>
-            {allImages.map((image, index) => (
-              <div key={index}>
-                <img
-                  src={image}
-                  alt={`Image ${index}`}
-                  className="h-64 w-full rounded-md object-cover"
-                />
-              </div>
-            ))}
-          </Carousel>
+      <div className={`flex flex-col h-full rounded-lg shadow-sm overflow-hidden bg-white border border-gray-100 hover:shadow-md transition-shadow ${extra || ""}`}>
+        {/* Image Container */}
+        <div className="relative h-40 w-full overflow-hidden">
+          <img
+            src={Image.primaryImage}
+            alt="Property"
+            className="w-full h-full object-cover"
+          />
+          
+          {/* Favorite Button */}
           {showFavoriteButton && (
             <button
               onClick={onToggleFavorite}
-              className="absolute right-3 top-3 flex items-center justify-center rounded-md bg-white p-2 text-brand-500 hover:cursor-pointer"
-              aria-label={
-                isFavorite ? "Remove from favorites" : "Add to favorites"
-              }
+              className="absolute right-2 top-2 flex items-center justify-center rounded-full bg-white/90 p-1.5 text-brand-500 hover:text-red-500 transition-colors"
+              aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
             >
               {isFavorite ? (
-                <IoHeart className="text-brand-500" />
+                <IoHeart className="text-red-500 text-lg" />
               ) : (
-                <IoHeartOutline />
+                <IoHeartOutline className="text-lg" />
               )}
             </button>
           )}
         </div>
-        <div className="mb-3 flex flex-col px-1">
-          <p className="text-md font-bold text-black">
-            {Address.city}, {Address.street}, {Address.postal_code}
+
+        {/* Content Container */}
+        <div className="p-3 flex flex-col flex-grow">
+          {/* Price - Updated to left-aligned without background */}
+          <p className="text-right text-amber-800 font-bold text-sm mb-1">
+            {displayPrice}
           </p>
-          <p className="text-sm text-gray-500">
+
+          {/* Address */}
+          <h3 className="text-md font-bold text-gray-800 mb-0.5 text-left">
+            {Address.city}, {Address.street}
+          </h3>
+          <p className="text-gray-500 text-xs mb-1 text-left">
             {subCategory} for {action}
           </p>
+
+          {/* Special Types */}
           {subCategory === "Truck" && TruckType && (
-            <p className="text-sm text-gray-500">Truck Type: {TruckType}</p>
+            <p className="text-xs text-gray-600 mb-0.5 text-left">Truck Type: {TruckType}</p>
           )}
           {subCategory === "Other" && OtherType && (
-            <p className="text-sm text-gray-500">Type: {OtherType}</p>
+            <p className="text-xs text-gray-600 mb-0.5 text-left">Type: {OtherType}</p>
           )}
           {subCategory === "Motos" && MotoSubType && (
-            <p className="text-sm text-gray-500">Moto Type: {MotoSubType}</p>
+            <p className="text-xs text-gray-600 mb-0.5 text-left">Moto Type: {MotoSubType}</p>
           )}
-          <p className="mt-1 text-sm text-gray-500">By {FullName}</p>
-          <div>
-            <p className="text-sm font-bold text-brand-500">{displayPrice}</p>
-          </div>
-          <div className="flex flex-row justify-between pt-2">
+
+          {/* Owner */}
+          <p className="text-xs text-gray-500 mt-1 text-left">
+            Posted by <span className="font-medium">{FullName}</span>
+          </p>
+
+          {/* Action Buttons */}
+          <div className="mt-2 pt-2 border-t border-gray-100 flex flex-wrap gap-1.5 justify-start">
             {showEditButton && onEdit && (
-              <div className="flex justify-end">
-                <button
-                  className="btn w-22 bg-yellow-500 hover:bg-yellow-400 text-white text-md font-medium"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit();
-                  }}
-                >
-                  Edit
-                </button>
-              </div>
+              <button
+                className="flex items-center gap-1 bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-2 py-0.5 rounded text-xs transition-colors"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEdit();
+                }}
+              >
+                <FaEdit size={10} /> Edit
+              </button>
             )}
 
             {showDeleteButton && onDelete && (
-              <div className="flex justify-end">
-                <button
-                  className="btn w-22 bg-red-500 hover:bg-red-400 text-white text-md font-medium"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onDelete();
-                  }}
-                >
-                  Archive
-                </button>
-              </div>
-            )}
-          </div>
-          {showApproveButton && onApprove && (
-            <div className="flex justify-end">
               <button
-                className="btn w-22 bg-green-500 hover:bg-green-400 text-white text-md font-medium"
+                className="flex items-center gap-1 bg-red-100 hover:bg-red-200 text-red-800 px-2 py-0.5 rounded text-xs transition-colors"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDelete();
+                }}
+              >
+                <FaTrash size={10} /> Delete
+              </button>
+            )}
+
+            {showApproveButton && onApprove && (
+              <button
+                className="flex items-center gap-1 bg-green-100 hover:bg-green-200 text-green-800 px-2 py-0.5 rounded text-xs transition-colors"
                 onClick={(e) => {
                   e.stopPropagation();
                   onApprove();
                 }}
               >
-                Approve
+                <FaCheck size={10} /> Approve
               </button>
-            </div>
-          )}
-          {showRejectButton && onReject && (
-            <div className="flex justify-end">
+            )}
+
+            {showRejectButton && onReject && (
               <button
-                className="btn w-22 bg-red-500 hover:bg-red-400 text-white text-md font-medium"
+                className="flex items-center gap-1 bg-red-100 hover:bg-red-200 text-red-800 px-2 py-0.5 rounded text-xs transition-colors"
                 onClick={(e) => {
                   e.stopPropagation();
                   onReject();
                 }}
               >
-                Reject
+                <FaTimes size={10} /> Reject
               </button>
-            </div>
-          )}
+            )}
 
-          {showAvailabilityButton && (
-            <div className="flex justify-end">
+            {showAvailabilityButton && (
               <button
-                className={`btn w-22 ${
-                  isAvailable ? "bg-red-500" : "bg-green-500"
-                } hover:bg-red-400 text-white text-md font-medium`}
+                className={`flex items-center gap-1 ${
+                  isAvailable ? "bg-red-100 hover:bg-red-200 text-red-800" : "bg-green-100 hover:bg-green-200 text-green-800"
+                } px-2 py-0.5 rounded text-xs transition-colors`}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleToggleAvailability();
                 }}
               >
-                {isAvailable ? "Mark as Unavailable" : "Mark as Available"}
+                {isAvailable ? "Unavailable" : "Available"}
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
-      </Card>
+      </div>
     </div>
   );
 };

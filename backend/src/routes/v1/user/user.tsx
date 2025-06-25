@@ -3,7 +3,7 @@ import role from '../../../helpers/role';
 import authentication from '../../../auth/authentication';
 //import authorization from '../../../auth/authorization';
 import { RoleCode } from '../../../database/model/Role';
-import { deleteUser, getAllUsers,blockUser,unblockUser,getUser } from '../../../controllers/userController';
+import { deleteUser, getAllUsers,blockUser,unblockUser,getUser ,getAllAgences} from '../../../controllers/userController';
 import validator, { ValidationSource } from '../../../helpers/validator';
 import schema from './schema';
 import {
@@ -23,6 +23,7 @@ router.get(
     '/getUser/:id'
     ,getUser
   );  
+
 router.get('/all', getAllUsers);
 router.delete('/:id', validator(schema.userId, ValidationSource.PARAM), deleteUser);
 router.post('/blockUser/:id', validator(schema.userId, ValidationSource.PARAM), blockUser);

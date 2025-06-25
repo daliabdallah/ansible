@@ -12,6 +12,7 @@ export enum CityEnum {
   Monastir = 'Monastir',
   Mahdia = 'Mahdia',
 }
+export type UserType = 'individuel' | 'agence' | null;
 
 /*interface Address {
   Country: string;
@@ -33,6 +34,7 @@ export default interface User extends Document {
   facebookId?: string;
   googleId?: string;
   isBlocked?: boolean;
+  type?: UserType;
   Address?:object,
   createdAt: Date;
   updatedAt?: Date;
@@ -74,6 +76,12 @@ const schema = new Schema(
       city: { type: Schema.Types.String, enum: Object.values(CityEnum) },
       street: { type: Schema.Types.String },
       postal_code: { type: Schema.Types.String },
+    },
+
+    type: {
+      type: String,
+      enum: ['normal', 'agence', null],
+      default: null,
     },
 
     role: {
