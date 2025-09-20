@@ -1,0 +1,38 @@
+# Ignore node_modules (from both backend and frontend)
+node_modules/
+
+# Ignore Docker files
+*.log
+*.pid
+*.gz
+docker-compose.override.yml
+
+# Ignore the Docker image files and volumes
+.docker/
+.dockerignore
+docker
+docker-compose.yml.txt
+# Ignore environment variables and config files
+.env
+.env.local
+.env.*.local
+.env.prod
+
+# Ignore any temporary files from text editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore build directories (frontend & backend)
+frontend/build/
+backend/build/
+
+
+
+# Ignore other unwanted files
+*.bak
+*.tmp
+
+# Ignore devops-scripts/roles/ directory
+devops-scripts/provision/roles

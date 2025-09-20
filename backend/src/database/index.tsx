@@ -1,10 +1,14 @@
 import mongoose from 'mongoose';
 import Logger from '../core/Logger';
-import { db } from '../config';
+import { db, port } from '../config';
 
 // Build the connection string
 
-const dbURI = `mongodb://samer:samer@localhost:27017/samer?authSource=samer`;
+
+//const dbURI = `mongodb://samer:samer@localhost:27017/samer?authSource=samer`; oldddddddddddddddd
+//const dbURI = `mongodb://dali:dali@localhost:27017/dali?authSource=admin`;
+const dbURI = process.env.MONGO_URI || `mongodb://dali:dali@localhost:27017/dali?authSource=admin`;
+
 
 Logger.debug(dbURI);
 
@@ -13,6 +17,7 @@ mongoose
   .connect(dbURI)
   .then(() => {
     Logger.info('Mongoose connection done');
+    
   })
   .catch((e) => {
     Logger.info('Mongoose connection error');

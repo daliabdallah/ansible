@@ -163,7 +163,10 @@ const specs = swaggerJsDoc(options);
 
 app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(specs));
 
-// Routes
+// Routes oldddddddddddddddddddddddddddddddddddddddddd
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: 'Server is running 🚀' });
+});
 app.use('/api/v1', routesV1);
 
 // catch 404 and forward to error handler

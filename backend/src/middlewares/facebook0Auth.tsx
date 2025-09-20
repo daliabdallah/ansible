@@ -7,7 +7,7 @@ import { InternalError } from '../core/ApiError';
 import User, { UserModel } from '../database/model/User';
 import jwt from 'jsonwebtoken';
 import { Types } from 'mongoose';
-
+////olddddddddddddddddddddddddddddddd
 passport.use(new FacebookStrategy({
   clientID: process.env.FACEBOOK_APP_ID!,
   clientSecret: process.env.FACEBOOK_APP_SECRET!,
