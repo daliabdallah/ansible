@@ -36,3 +36,12 @@ backend/build/
 
 # Ignore devops-scripts/roles/ directory
 devops-scripts/provision/roles
+
+devops-scripts/.github/workflows
+
+init-mongo.js
+frontend/Dockerfile.txt
+backend/src/database/testenv-note.txt
+backend/src/database/comnd docker
+backend/nginx.conf
+backend/docker-compose.yml
