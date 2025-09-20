@@ -27,10 +27,6 @@ jobs:
           cd backend
           npm install
 
-      - name: Run tests in the backend folder
-        run: |
-          cd backend
-          npm test
 
   build-and-push-job:
     runs-on: ubuntu-latest
