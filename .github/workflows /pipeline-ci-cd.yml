@@ -1,20 +1,16 @@
-# ✅ Name of the Workflow
 name: Pipeline CI/CD Backend-api
 
-# ✅ Trigger this workflow on push to main branch
 on:
-  push: 
+  push:
     branches:
       - DevSecOps-Dali
 
-# ✅ Global Environment Variables
 env:
   BUILD_NUMBER: ${{ github.run_number }}  # Unique build number for the pipeline run
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/backend-api:${{ github.run_number }}
   PORT: 5000  # Define a configurable port.
-  
+
 jobs:
-  # ✅ Run Unit Tests
   unit-test-job:
     runs-on: ubuntu-latest
     steps:
@@ -26,10 +22,16 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies in the backend folder
+        run: |
+          cd backend
+          npm install
 
-  # ✅ Build and Push Docker Image
+      - name: Run tests in the backend folder
+        run: |
+          cd backend
+          npm test
+
   build-and-push-job:
     runs-on: ubuntu-latest
     needs: unit-test-job
@@ -38,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t ${{ env.IMAGE_NAME }} .
+        run: docker build -t ${{ env.IMAGE_NAME }} ./backend  # Specify backend directory for Docker build
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -46,13 +48,12 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Push Docker image 
+      - name: Push Docker image
         run: docker push ${{ env.IMAGE_NAME }}
 
-  # ✅ Deploy to VPS
   deploy-job:
     runs-on: ubuntu-latest
-    needs: build-and-push-job  
+    needs: build-and-push-job
     steps:
       - name: Connect to the VPS using SSH
         uses: appleboy/ssh-action@master
@@ -78,12 +79,10 @@ jobs:
             sudo docker ps -q --filter name=backend-api | grep -q . && sudo docker rm -f backend-api || echo "No existing container to remove"
 
             # Run the new container with environment variables
-            sudo docker run -d  -p ${{ env.PORT }}:${{ env.PORT }}   --name backend-api   --network backend-api-net   --env-file .env.prod   --restart always   ${{ env.IMAGE_NAME }}
+            sudo docker run -d -p ${{ env.PORT }}:${{ env.PORT }} --name backend-api --network backend-api-net --env-file .env.prod --restart always ${{ env.IMAGE_NAME }}
 
             # Shows running containers
             sudo docker ps
 
-            # Clean up unused images.
+            # Clean up unused images
             #sudo docker image prune -f
-
-  
