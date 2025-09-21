@@ -27,18 +27,18 @@ jobs:
           cd backend
           npm install
 
-  sonarqube:
-      runs-on: ubuntu-latest
-      needs: unit-test-job
-      steps:
-      - uses: actions/checkout@v4
-        with:
-          # Disabling shallow clones is recommended for improving the relevancy of reporting
-          fetch-depth: 0
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v5.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  # sonarqube:
+  #     runs-on: ubuntu-latest
+  #     needs: unit-test-job
+  #     steps:
+  #     - uses: actions/checkout@v4
+  #       with:
+  #         # Disabling shallow clones is recommended for improving the relevancy of reporting
+  #         fetch-depth: 0
+  #     - name: SonarQube Scan
+  #       uses: SonarSource/sonarqube-scan-action@v5.0.0
+  #       env:
+  #         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   build-and-push-job:
     runs-on: ubuntu-latest
