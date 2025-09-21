@@ -8,6 +8,7 @@ import { db, port } from '../config';
 //const dbURI = `mongodb://samer:samer@localhost:27017/samer?authSource=samer`; oldddddddddddddddd
 //const dbURI = `mongodb://dali:dali@localhost:27017/dali?authSource=admin`;
 const dbURI = process.env.MONGO_URI || `mongodb://dali:dali@localhost:27017/dali?authSource=admin`;
+//const dbURI = `mongodb://kali:bali@localhost:27017/dali?authSource=admin`;
 
 
 Logger.debug(dbURI);
