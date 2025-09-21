@@ -45,3 +45,4 @@ backend/src/database/testenv-note.txt
 backend/src/database/comnd docker
 backend/nginx.conf
 backend/docker-compose.yml
+sonar-project.properties

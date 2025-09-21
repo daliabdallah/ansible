@@ -29,6 +29,7 @@ jobs:
 
   sonarqube:
       runs-on: ubuntu-latest
+      needs: unit-test-job
       steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +42,7 @@ jobs:
 
   build-and-push-job:
     runs-on: ubuntu-latest
-    needs: unit-test-job
+    needs: sonarqube
     steps:
       - name: Clone Source Code
         uses: actions/checkout@v4
