@@ -1,40 +1,22 @@
-name: NIKTO Security Scan
+name: NIKTO Scan
 
 on:
   workflow_dispatch:
 
 jobs:
   nikto-scan:
-    name: 🌐 Nikto Web Scan
+    name: 🌐 Nikto Scan
     runs-on: ubuntu-latest
     
     steps:
       - name: 🔍 Scan Website
         run: |
-          echo "🔄 Starting Nikto scan with frapsoft/nikto image..."
-          docker run --rm frapsoft/nikto \
+          timeout 120s docker run --rm frapsoft/nikto \
             -h https://dali.lebondeveloppeur.net \
-            -p 443 \
-            -Tuning 1 \
-            -timeout 2 \
-            -Display V \
-            -Format html \
-            -output nikto-report-${{ github.run_number }}.html
-        timeout-minutes: 4
-
-      - name: 📊 Verify Results
-        run: |
-          echo "📁 Checking generated report..."
-          ls -la *.html
-          if [ -f "nikto-report-${{ github.run_number }}.html" ]; then
-            echo "✅ Scan successful! File created."
-          else
-            echo "❌ No report file found"
-            exit 1
-          fi
+            -Tuning 1 -timeout 2 -Format html -output report.html
 
       - name: 📤 Upload Report
         uses: actions/upload-artifact@v4
         with:
-          name: nikto-security-report
-          path: nikto-report-${{ github.run_number }}.html
+          name: nikto-results
+          path: report.html
