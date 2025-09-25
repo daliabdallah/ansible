@@ -94,3 +94,28 @@ jobs:
 
             # Clean up unused images
             #sudo docker image prune -f
+
+
+            #----lynis----##
+            echo "=== Step 7: Run Lynis audit ==="
+            sudo /usr/local/bin/lynis_audit.sh
+
+            echo "=== Step 8: Display last lines of Lynis report ==="
+            tail -n 20 /var/log/lynis-report.dat
+
+  # 2️⃣ Download Lynis report from VPS to GitHub Actions workspace
+      - name: Download Lynis report from VPS
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          source: /var/log/lynis-report.dat
+          target: ./lynis-report-${{ github.run_number }}.dat
+
+      # 3️⃣ Upload Lynis report as artifact
+      - name: Upload Lynis report artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: lynis-report-${{ github.run_number }}
+          path: ./lynis-report-${{ github.run_number }}.dat
