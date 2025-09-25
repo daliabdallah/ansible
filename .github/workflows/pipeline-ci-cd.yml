@@ -159,19 +159,25 @@ jobs:
       - name: 🔧 Install sshpass
         run: sudo apt-get update && sudo apt-get install -y sshpass
 
-      - name: 📥 Download Lynis Report
+      - name: 📥 Download Lynis Report (with sudo)
         run: |
-          sshpass -p '${{ secrets.VPS_PASSWORD }}' scp -o StrictHostKeyChecking=no \
-            ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }}:/var/log/lynis-report.dat \
-            ./lynis-report-${{ github.run_number }}.dat
+          sshpass -p '${{ secrets.VPS_PASSWORD }}' ssh -o StrictHostKeyChecking=no \
+            ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} \
+            "sudo cat /var/log/lynis-report.dat" > lynis-report-${{ github.run_number }}.dat
 
       - name: ✅ Verify Download
         run: |
           if [ -s lynis-report-${{ github.run_number }}.dat ]; then
             echo "✅ Download successful"
             echo "File size: $(wc -l < lynis-report-${{ github.run_number }}.dat) lines"
+            echo "First 3 lines:"
+            head -3 lynis-report-${{ github.run_number }}.dat
           else
             echo "❌ Download failed - file is empty or doesn't exist"
+            # Try alternative location
+            sshpass -p '${{ secrets.VPS_PASSWORD }}' ssh -o StrictHostKeyChecking=no \
+              ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }} \
+              "sudo find / -name 'lynis-report.dat' 2>/dev/null" || echo "File not found"
             exit 1
           fi
 
