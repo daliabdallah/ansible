@@ -9,14 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - name: 🔍 Scan with Nikto
+      - name: 🔍 Scan with Nikto (Optimized)
         uses: thereisnotime/action-nikto@master
         with:
           url: "https://dali.lebondeveloppeur.net"
-          # 'output' parameter not supported - remove it
-          
+          additional_args: "-Tuning 1 -timeout 2 -Display V"  # Scan rapide
+        timeout-minutes: 5  # Timeout global
+
       - name: 📤 Upload Report
         uses: actions/upload-artifact@v4
         with:
           name: nikto-scan-results
-          path: report.html  # Nikto crée report.html par défaut
+          path: report.html
