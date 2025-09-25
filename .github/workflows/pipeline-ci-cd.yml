@@ -162,8 +162,10 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          source: /var/log/lynis-report.dat
-          target: ./lynis-report-${{ github.run_number }}.dat
+          source: "/var/log/lynis-report.dat"
+          target: "./"
+      - name: Rename report with run number
+        run: mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
 
       - name: 📤 Upload Lynis Report Artifact
         uses: actions/upload-artifact@v4
