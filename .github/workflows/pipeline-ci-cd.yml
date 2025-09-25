@@ -172,9 +172,10 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          source: "/home/ubuntu/lynis-report.dat"
+          source: "/home/ubuntu/lynis-report*"
           target: "./"
-      - name: Rename report with run number
+
+      - name: 📝 Rename report with run number
         run: mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
 
       - name: 📤 Upload Lynis Report Artifact
