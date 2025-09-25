@@ -1,7 +1,9 @@
 name: NIKTO Security Scan
 
 on:
-  workflow_dispatch:
+   push:
+     branches:
+       - DevSecOps-Dali
 
 jobs:
   nikto-scan:
