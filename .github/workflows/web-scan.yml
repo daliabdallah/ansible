@@ -9,23 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - name: ✅ Checkout Code
-        uses: actions/checkout@v4
-
-      - name: 🔧 Build Nikto Docker Image
+      - name: 🔧 Build Nikto
         run: |
           git clone https://github.com/sullo/nikto.git
           cd nikto
           docker build -t sullo/nikto .
 
-      - name: 🔍 Run Nikto Scan
+      - name: 🔍 Scan Website
         run: |
-          docker run --rm -v $(pwd):/tmp sullo/nikto \
+          # Méthode simple sans problèmes de volume
+          docker run --rm sullo/nikto \
             -h https://dali.lebondeveloppeur.net \
-            -o /tmp/nikto-report.html \
-            -Tuning 1 \
-            -timeout 2 \
-            -Format html
+            -Tuning 1 -timeout 2 > nikto-output.txt
+          
+          # Convertit en HTML si nécessaire
+          echo "<html><body><pre>$(cat nikto-output.txt)</pre></body></html>" > nikto-report.html
 
       - name: 📤 Upload Report
         uses: actions/upload-artifact@v4
