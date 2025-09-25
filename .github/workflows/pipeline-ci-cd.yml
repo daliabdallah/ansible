@@ -124,7 +124,7 @@
 name: Audit Only - Unit Tests & Lynis Report
 
 on:
-  workflow_dispatch:  # You can also use `push:` if you want this to trigger automatically
+  workflow_dispatch:
   # push:
   #   branches:
   #     - DevSecOps-Dali
@@ -156,15 +156,36 @@ jobs:
     runs-on: ubuntu-latest
     needs: unit-test-job
     steps:
-      - name: 📁 Copy Lynis report to readable location
+      - name: ✅ Checkout Code (for artifact storage)
+        uses: actions/checkout@v4
+
+      - name: 📁 Copy Lynis report and verify
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
           script: |
+            # Check if source file exists
+            if [ ! -f /var/log/lynis-report.dat ]; then
+              echo "❌ Source file /var/log/lynis-report.dat not found!"
+              echo "Available files in /var/log/:"
+              ls -la /var/log/ | grep lynis || echo "No lynis files found"
+              exit 1
+            fi
+            
+            # Copy and change ownership
             sudo cp /var/log/lynis-report.dat /home/ubuntu/lynis-report.dat
             sudo chown ubuntu:ubuntu /home/ubuntu/lynis-report.dat
+            
+            # Verify the copy was successful
+            if [ -f /home/ubuntu/lynis-report.dat ]; then
+              echo "✅ File copied successfully"
+              ls -la /home/ubuntu/lynis-report.dat
+            else
+              echo "❌ File copy failed"
+              exit 1
+            fi
 
       - name: 📥 Download Lynis Report from VPS
         uses: appleboy/scp-action@master
@@ -172,11 +193,21 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          source: "/home/ubuntu/lynis-report*"
+          source: "/home/ubuntu/lynis-report.dat"
           target: "./"
+          strip_components: 1
 
       - name: 📝 Rename report with run number
-        run: mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
+        run: |
+          if [ -f lynis-report.dat ]; then
+            mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
+            echo "✅ Report renamed successfully"
+            ls -la lynis-report-${{ github.run_number }}.dat
+          else
+            echo "❌ lynis-report.dat not found after download"
+            ls -la
+            exit 1
+          fi
 
       - name: 📤 Upload Lynis Report Artifact
         uses: actions/upload-artifact@v4
