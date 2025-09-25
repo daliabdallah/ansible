@@ -122,36 +122,6 @@
 #           name: lynis-report-${{ github.run_number }}
 #           path: ./lynis-report-${{ github.run_number }}.dat
 
-name: Audit Only - Unit Tests & Lynis Report
-
-on:
-  workflow_dispatch:  # You can also use `push:` if you want this to trigger automatically
-  # push:
-  #   branches:
-  #     - DevSecOps-Dali
-
-env:
-  BUILD_NUMBER: ${{ github.run_number }}
-  PORT: 5000
-
-jobs:
-  unit-test-job:
-    name: 🧪 Run Unit Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: ✅ Checkout Code
-        uses: actions/checkout@v4
-
-      - name: 🟦 Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: 📦 Install Dependencies
-        run: |
-          cd backend
-          npm install
-
   lynis-report-job:
     name: 🔐 Fetch Lynis Audit Report
     runs-on: ubuntu-latest
@@ -163,8 +133,11 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          source: /var/log/lynis-report.dat
-          target: ./lynis-report-${{ github.run_number }}.dat
+          source: "/var/log/lynis-report.dat"
+          target: "./"
+
+      - name: 📝 Rename report with run number
+        run: mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
 
       - name: 📤 Upload Lynis Report Artifact
         uses: actions/upload-artifact@v4
