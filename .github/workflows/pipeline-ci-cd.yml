@@ -125,9 +125,6 @@ name: Audit Only - Unit Tests & Lynis Report
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches:
-  #     - DevSecOps-Dali
 
 env:
   BUILD_NUMBER: ${{ github.run_number }}
@@ -156,56 +153,25 @@ jobs:
     runs-on: ubuntu-latest
     needs: unit-test-job
     steps:
-      - name: ✅ Checkout Code (for artifact storage)
+      - name: ✅ Checkout Code
         uses: actions/checkout@v4
 
-      - name: 📁 Copy Lynis report and verify
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          script: |
-            # Check if source file exists
-            if [ ! -f /var/log/lynis-report.dat ]; then
-              echo "❌ Source file /var/log/lynis-report.dat not found!"
-              echo "Available files in /var/log/:"
-              ls -la /var/log/ | grep lynis || echo "No lynis files found"
-              exit 1
-            fi
-            
-            # Copy and change ownership
-            sudo cp /var/log/lynis-report.dat /home/ubuntu/lynis-report.dat
-            sudo chown ubuntu:ubuntu /home/ubuntu/lynis-report.dat
-            
-            # Verify the copy was successful
-            if [ -f /home/ubuntu/lynis-report.dat ]; then
-              echo "✅ File copied successfully"
-              ls -la /home/ubuntu/lynis-report.dat
-            else
-              echo "❌ File copy failed"
-              exit 1
-            fi
+      - name: 🔧 Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
 
-      - name: 📥 Download Lynis Report from VPS
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          source: "/home/ubuntu/lynis-report.dat"
-          target: "./"
-          strip_components: 1
-
-      - name: 📝 Rename report with run number
+      - name: 📥 Download Lynis Report
         run: |
-          if [ -f lynis-report.dat ]; then
-            mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
-            echo "✅ Report renamed successfully"
-            ls -la lynis-report-${{ github.run_number }}.dat
+          sshpass -p '${{ secrets.VPS_PASSWORD }}' scp -o StrictHostKeyChecking=no \
+            ${{ secrets.VPS_USERNAME }}@${{ secrets.VPS_HOST }}:/var/log/lynis-report.dat \
+            ./lynis-report-${{ github.run_number }}.dat
+
+      - name: ✅ Verify Download
+        run: |
+          if [ -s lynis-report-${{ github.run_number }}.dat ]; then
+            echo "✅ Download successful"
+            echo "File size: $(wc -l < lynis-report-${{ github.run_number }}.dat) lines"
           else
-            echo "❌ lynis-report.dat not found after download"
-            ls -la
+            echo "❌ Download failed - file is empty or doesn't exist"
             exit 1
           fi
 
