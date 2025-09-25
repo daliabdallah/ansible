@@ -1,30 +1,34 @@
-      - name: 🔍 Controlled Nikto Scan
+name: NIKTO Security Scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  nikto-scan:
+    name: 🌐 Nikto Web Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: ✅ Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🔧 Build Nikto Docker Image
         run: |
-          set -e  # Exit on error but continue to next steps
-          
-          # Lance Nikto en arrière-plan
-          docker run --rm frapsoft/nikto \
+          git clone https://github.com/sullo/nikto.git
+          cd nikto
+          docker build -t sullo/nikto .
+
+      - name: 🔍 Run Nikto Scan
+        run: |
+          docker run --rm -v $(pwd):/tmp sullo/nikto \
             -h https://dali.lebondeveloppeur.net \
-            -Tuning 1 -timeout 2 -Format html \
-            -output report.html &
-          
-          NIKTO_PID=$!
-          echo "Nikto PID: $NIKTO_PID"
-          
-          # Attend maximum 120 secondes
-          for i in {1..120}; do
-            if ! ps -p $NIKTO_PID > /dev/null; then
-              echo "✅ Nikto completed normally"
-              break
-            fi
-            sleep 1
-          done
-          
-          # Tue le processus si encore en cours
-          if ps -p $NIKTO_PID > /dev/null; then
-            echo "⏱️ Nikto timed out - killing process"
-            kill $NIKTO_PID 2>/dev/null || true
-          fi
-          
-          wait $NIKTO_PID 2>/dev/null || true
-          echo "🔚 Scan phase finished"
+            -o /tmp/nikto-report.html \
+            -Tuning 1 \
+            -timeout 2 \
+            -Format html
+
+      - name: 📤 Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nikto-results
+          path: nikto-report.html
