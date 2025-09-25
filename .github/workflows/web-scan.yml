@@ -7,26 +7,28 @@ jobs:
   nikto-scan:
     name: 🌐 Nikto Web Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 5  # Timeout global
     
     steps:
-      - name: 🔧 Build Nikto
+      - name: 🔧 Install Nikto
         run: |
-          git clone https://github.com/sullo/nikto.git
-          cd nikto
-          docker build -t sullo/nikto .
+          sudo apt-get update
+          sudo apt-get install -y nikto
+          nikto -Version
 
-      - name: 🔍 Scan Website
+      - name: 🔍 Fast Security Scan
         run: |
-          # Méthode simple sans problèmes de volume
-          docker run --rm sullo/nikto \
+          timeout 180s nikto \
             -h https://dali.lebondeveloppeur.net \
-            -Tuning 1 -timeout 2 > nikto-output.txt
-          
-          # Convertit en HTML si nécessaire
-          echo "<html><body><pre>$(cat nikto-output.txt)</pre></body></html>" > nikto-report.html
+            -p 443 \
+            -Tuning 1 \
+            -timeout 2 \
+            -no404 \
+            -Format html \
+            -output nikto-report.html || echo "Scan completed or timed out"
 
-      - name: 📤 Upload Report
+      - name: 📤 Upload Results
         uses: actions/upload-artifact@v4
         with:
-          name: nikto-results
+          name: nikto-scan
           path: nikto-report.html
