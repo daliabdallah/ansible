@@ -130,7 +130,7 @@ jobs:
     lynis-scan:
     name: 🔒 Lynis Server Audit
     runs-on: ubuntu-latest
-    needs: deploy  # Run after deployment
+    #needs: deploy  # Run after deployment
     steps:
       - name: 🖥️ Run Lynis Scan
         run: |
