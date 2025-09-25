@@ -7,17 +7,16 @@ jobs:
   nikto-scan:
     name: 🌐 Nikto Web Security Scan
     runs-on: ubuntu-latest
-    #needs: deploy
     
     steps:
       - name: 🔍 Scan with Nikto
         uses: thereisnotime/action-nikto@master
         with:
           url: "https://dali.lebondeveloppeur.net"
-          output: "nikto-report.html"
+          # 'output' parameter not supported - remove it
           
       - name: 📤 Upload Report
         uses: actions/upload-artifact@v4
         with:
           name: nikto-scan-results
-          path: nikto-report.html
+          path: report.html  # Nikto crée report.html par défaut
