@@ -12,7 +12,7 @@ jobs:
       - name: 🔍 Run Nikto Security Scan
         run: |
           echo "Starting Nikto vulnerability scan..."
-          docker run --rm sullo/nikto \
+          sudo docker run --rm sullo/nikto \
             -h ${{ vars.DOMAIN_NAME }} \    # Use GitHub variable
             -p 443 \
             -Tuning 3 \
