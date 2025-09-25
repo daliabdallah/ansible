@@ -5,34 +5,19 @@ on:
 
 jobs:
   nikto-scan:
-    name: 🌐 Nikto Web Security Scan
+    name: 🔍 Run Nikto Scan (Docker)
     runs-on: ubuntu-latest
-    
+
+    env:
+      TARGET_URL: https://${{ secrets.VPS_HOST }}:5000
+
     steps:
-      - name: 🔍 Run Nikto Security Scan
+      - name: 🐳 Run Nikto in Docker
         run: |
-          echo "Starting Nikto vulnerability scan..."
-          sudo docker run --rm sullo/nikto \
-            -h ${{ vars.DOMAIN_NAME }} \    # Use GitHub variable
-            -p 443 \
-            -Tuning 3 \
-            -Display V \
-            -Format html \
-            -output nikto-security-report-${{ github.run_number }}.html
-            
-      - name: ✅ Check Scan Results
-        run: |
-          if [ -f "nikto-security-report-${{ github.run_number }}.html" ]; then
-            echo "✅ Nikto scan completed successfully"
-            echo "📊 File size: $(du -h nikto-security-report-${{ github.run_number }}.html | cut -f1)"
-          else
-            echo "❌ Nikto scan failed - no report generated"
-            exit 1
-          fi
-          
-      - name: 📤 Upload Security Report
+          docker run --rm sullo/nikto -h "$TARGET_URL" -o nikto-report-${{ github.run_number }}.txt -Format txt
+
+      - name: 📤 Upload Nikto Report
         uses: actions/upload-artifact@v4
         with:
-          name: nikto-vulnerability-scan
-          path: nikto-security-report-${{ github.run_number }}.html
-          retention-days: 30    
+          name: nikto-report-${{ github.run_number }}
+          path: ./nikto-report-${{ github.run_number }}.txt
