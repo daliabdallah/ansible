@@ -156,13 +156,23 @@ jobs:
     runs-on: ubuntu-latest
     needs: unit-test-job
     steps:
+      - name: 📁 Copy Lynis report to readable location
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          script: |
+            sudo cp /var/log/lynis-report.dat /home/ubuntu/lynis-report.dat
+            sudo chown ubuntu:ubuntu /home/ubuntu/lynis-report.dat
+
       - name: 📥 Download Lynis Report from VPS
         uses: appleboy/scp-action@master
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          source: "/var/log/lynis-report.dat"
+          source: "/home/ubuntu/lynis-report.dat"
           target: "./"
       - name: Rename report with run number
         run: mv lynis-report.dat lynis-report-${{ github.run_number }}.dat
