@@ -64,6 +64,7 @@ jobs:
       - name: Run Nikto Scan backend
         run: |
           mkdir -p backend/reports
+          chmod 777 backend/reports
           docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports:/tmp ghcr.io/sullo/nikto:latest \
             -h http://host.docker.internal:5000 \
             -o /tmp/nikto_backend.html
