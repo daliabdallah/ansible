@@ -51,14 +51,14 @@ jobs:
           project: 'backend-api'
           scan: 'backend'
           format: 'HTML'
+          out: 'reports' # this is the default, no need to specify unless you wish to override it
+
           args: >
             --enableExperimental
             --nodeAuditSkipDevDependencies
 
-      - name: Upload Dependency-Check Report
-        uses: actions/upload-artifact@v4
-        if: always()  # ensures upload even if scan fails
+      - name: Upload Test results
+        uses: actions/upload-artifact@master
         with:
-          name: Dependency-Check-Report
-          path: |
-            backend/dependency-check-report.html  # Replace with your actual generated report path
+           name: Depcheck report
+           path: ${{github.workspace}}/reports
