@@ -9,6 +9,8 @@ env:
   BUILD_NUMBER: ${{ github.run_number }}  # Unique build number for this pipeline run
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/backend-api:${{ github.run_number }}
   PORT: 5000  # Configurable port
+  FRONTEND_PORT: 3000  ############
+
 
 jobs:
   unit-test-job:
@@ -22,11 +24,15 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install dependencies in backend folder
+      # - name: Install dependencies in backend folder
+      #   run: |
+      #     cd backend
+      #     npm install
+          
+      - name: Install frontend dependencies
         run: |
-          cd backend
+          cd frontend
           npm install
-
   dependency-check-job:
     runs-on: ubuntu-latest
     needs: unit-test-job
@@ -39,17 +45,20 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install dependencies in backend folder
-        run: |
-          cd backend
-          npm install
+      # - name: Install dependencies in backend folder
+      #   run: |
+      #     cd backend
+      #     npm install
+      #    # sleep 10  # wait for server to be ready
 
-      - name: Start Backend API
-        run: |
-          cd backend
-          npm start &   # Run in background
 
-      # - name: Run OWASP Dependency-Check
+      # - name: Start Backend API
+      #   run: |
+      #     cd backend
+      #     npm start &   # Run in background
+      #     sleep 10  # wait for server to be ready
+
+      # - name: Run OWASP Dependency-Check on backend
       #   uses: dependency-check/Dependency-Check_Action@main
       #   id: DepCheck
       #   with:
@@ -61,26 +70,42 @@ jobs:
       #       --enableExperimental
       #       --nodeAuditSkipDevDependencies
       
-      - name: Run Nikto Scan backend
-        run: |
-          mkdir -p backend/reports
-          chmod 777 backend/reports
-          docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports:/tmp ghcr.io/sullo/nikto:latest \
-            -h http://152.228.133.52:3000 \
-            -o /tmp/nikto_backend.html
-          
-      # - name: Run Nikto Scan frontend
+      # - name: Run Nikto Scan backend
       #   run: |
-      #     docker run --rm sullo/nikto \
-      #       -host http://152.228.133.52:3000 \
-      #       -output frontend/reports/nikto_frontend-report.html
+      #     mkdir -p backend/reports
+      #     chmod 777 backend/reports
+      #     docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports:/tmp ghcr.io/sullo/nikto:latest \
+      #       -h http://152.228.133.52:3000 \
+      #       -o /tmp/nikto_backend.html
+      
+      
+      
+      # ---------------- Frontend ----------------
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm install
 
+      - name: Start Frontend App
+        run: |
+          cd frontend
+          npm start &
+          sleep 10  # wait for server to start
 
+      - name: Run Nikto Scan frontend
+        run: |
+          mkdir -p frontend/reports
+          chmod 777 frontend/reports
+          docker run --rm -v ${GITHUB_WORKSPACE}/frontend/reports:/tmp ghcr.io/sullo/nikto:latest \
+            -h http://host.docker.internal:${{ env.FRONTEND_PORT }} \
+            -o /tmp/nikto_frontend.html
+
+      # ---------------- Upload Reports ----------------
       - name: Upload All Security Reports
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Security-Reports
           path: |
-            backend/reports
-     #        frontend/reports
+            frontend/reports
+ #           backend/reports
