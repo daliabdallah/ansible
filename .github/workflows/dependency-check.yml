@@ -63,10 +63,11 @@ jobs:
       
       - name: Run Nikto Scan backend
         run: |
-          docker run --rm sullo/nikto \
-            -host http://localhost:5000 \
-            -output backend/reports/nikto_backend-report.html
-        
+          mkdir -p backend/reports
+          docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports:/tmp ghcr.io/sullo/nikto:latest \
+            -h http://host.docker.internal:5000 \
+            -o /tmp/nikto_backend.html
+          
       # - name: Run Nikto Scan frontend
       #   run: |
       #     docker run --rm sullo/nikto \
