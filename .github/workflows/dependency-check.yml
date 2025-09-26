@@ -1,0 +1,44 @@
+name: OWASP Dependency-Check
+
+on:
+  push:
+    branches: [ DevSecOps-Dali ] # Runs on pushes to the main branch
+  # pull_request:
+  #   branches: [ main ] # Also runs on pull requests to main
+  workflow_dispatch: # Allows you to run it manually
+
+jobs:
+  dependency-check:
+    runs-on: ubuntu-latest # Uses a standard Linux runner
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        # This step checks out your repository's code so the action can access it.
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Use the Node.js version your project uses
+        # Sets up the Node.js environment.
+
+      - name: Install Dependencies
+        run: npm install
+        # Installs all dependencies from your package.json, which is crucial for the scan.
+
+      - name: Run Dependency-Check
+        uses: dependency-check/Dependency-Check_Action@main
+        id: DepCheck
+        with:
+          project: 'LAHBAZI' # A name for your project scan
+          path: '.' # The path to scan ('.' means the whole repository)
+          format: 'HTML' # The output format for the report (HTML is easy to read)
+          args: >
+            --enableExperimental
+            --nodeAuditSkipDevDependencies
+        # This is the core step that runs the scan. It looks at your package-lock.json
+        # to identify all your project's dependencies and checks them for vulnerabilities.
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        if: always() # Ensures the report is uploaded
