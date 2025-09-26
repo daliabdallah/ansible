@@ -44,6 +44,11 @@ jobs:
           cd backend
           npm install
 
+      - name: Start Backend API
+        run: |
+          cd backend
+          npm start &   # Run in background
+
       - name: Run OWASP Dependency-Check
         uses: dependency-check/Dependency-Check_Action@main
         id: DepCheck
@@ -51,14 +56,29 @@ jobs:
           project: 'backend-api'
           scan: 'backend'
           format: 'HTML'
-          out: 'reports' # this is the default, no need to specify unless you wish to override it
-
+          out: 'backend/reports' 
           args: >
             --enableExperimental
             --nodeAuditSkipDevDependencies
+      
+      - name: Run Nikto Scan backend
+        run: |
+          docker run --rm sullo/nikto \
+            -host http://localhost:5000 \
+            -output backend/reports/nikto_backend-report.html
+        
+      - name: Run Nikto Scan frontend
+        run: |
+          docker run --rm sullo/nikto \
+            -host http://152.228.133.52:3000 \
+            -output frontend/reports/nikto_frontend-report.html
 
-      - name: Upload Test results
-        uses: actions/upload-artifact@master
+
+      - name: Upload All Security Reports
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
-           name: Depcheck report
-           path: ${{github.workspace}}/reports
+          name: Security-Reports
+          path: |
+            backend/reports
+            frontend/reports
