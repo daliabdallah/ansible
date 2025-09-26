@@ -2,43 +2,66 @@ name: OWASP Dependency-Check
 
 on:
   push:
-    branches: [ DevSecOps-Dali ] # Runs on pushes to the main branch
-  # pull_request:
-  #   branches: [ main ] # Also runs on pull requests to main
-  workflow_dispatch: # Allows you to run it manually
+    branches:
+      - DevSecOps-Dali
+
+env:
+  BUILD_NUMBER: ${{ github.run_number }}  # Unique build number for the pipeline run
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/backend-api:${{ github.run_number }}
+  PORT: 5000  # Define a configurable port.
 
 jobs:
-  dependency-check:
-    runs-on: ubuntu-latest # Uses a standard Linux runner
-
+  unit-test-job:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: Clone Source Code
         uses: actions/checkout@v4
-        # This step checks out your repository's code so the action can access it.
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
         with:
-          node-version: '20' # Use the Node.js version your project uses
-        # Sets up the Node.js environment.
+          node-version: '18'
 
-      - name: Install Dependencies
-        run: npm install
-        # Installs all dependencies from your package.json, which is crucial for the scan.
+      - name: Install dependencies in the backend folder
+        run: |
+          cd backend
+          npm install
+  dependency-check-job:
+    runs-on: ubuntu-latest
+    needs: unit-test-job # Ensures this job runs only after the unit-test-job succeeds
+    steps:
+      - name: Clone Source Code
+        uses: actions/checkout@v4
 
-      - name: Run Dependency-Check
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies in the backend folder
+        run: |
+          cd backend
+          npm install
+
+      - name: Run OWASP Dependency-Check
         uses: dependency-check/Dependency-Check_Action@main
         id: DepCheck
         with:
-          project: 'LAHBAZI' # A name for your project scan
-          path: '.' # The path to scan ('.' means the whole repository)
-          format: 'HTML' # The output format for the report (HTML is easy to read)
+          project: 'backend-api'
+          # We specify the scan path to be the 'backend' directory
+          scan: 'backend'
+          format: 'HTML'
           args: >
             --enableExperimental
             --nodeAuditSkipDevDependencies
-        # This is the core step that runs the scan. It looks at your package-lock.json
-        # to identify all your project's dependencies and checks them for vulnerabilities.
 
-      - name: Upload Report
+      - name: Upload Dependency-Check Report
         uses: actions/upload-artifact@v4
-        if: always() # Ensures the report is uploaded
+        # 'if: always()' ensures the report is uploaded even if the scan finds vulnerabilities
+        if: always()
+        with:
+          name: Dependency-Check-Report
+          path: ${{ steps.DepCheck.outputs.report_path }}
+  # ===================================================================
+  # ===== END: NEW DEPENDENCY-CHECK JOB ADDED =========================
+  # ===================================================================
