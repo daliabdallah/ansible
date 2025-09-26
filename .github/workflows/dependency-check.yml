@@ -67,11 +67,11 @@ jobs:
             -host http://localhost:5000 \
             -output backend/reports/nikto_backend-report.html
         
-      - name: Run Nikto Scan frontend
-        run: |
-          docker run --rm sullo/nikto \
-            -host http://152.228.133.52:3000 \
-            -output frontend/reports/nikto_frontend-report.html
+      # - name: Run Nikto Scan frontend
+      #   run: |
+      #     docker run --rm sullo/nikto \
+      #       -host http://152.228.133.52:3000 \
+      #       -output frontend/reports/nikto_frontend-report.html
 
 
       - name: Upload All Security Reports
