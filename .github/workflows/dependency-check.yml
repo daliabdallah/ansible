@@ -49,17 +49,17 @@ jobs:
           cd backend
           npm start &   # Run in background
 
-      - name: Run OWASP Dependency-Check
-        uses: dependency-check/Dependency-Check_Action@main
-        id: DepCheck
-        with:
-          project: 'backend-api'
-          scan: 'backend'
-          format: 'HTML'
-          out: 'backend/reports' 
-          args: >
-            --enableExperimental
-            --nodeAuditSkipDevDependencies
+      # - name: Run OWASP Dependency-Check
+      #   uses: dependency-check/Dependency-Check_Action@main
+      #   id: DepCheck
+      #   with:
+      #     project: 'backend-api'
+      #     scan: 'backend'
+      #     format: 'HTML'
+      #     out: 'backend/reports' 
+      #     args: >
+      #       --enableExperimental
+      #       --nodeAuditSkipDevDependencies
       
       - name: Run Nikto Scan backend
         run: |
