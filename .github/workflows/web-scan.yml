@@ -1,38 +1,38 @@
-name: NIKTO Security Scan
+# name: NIKTO Security Scan
 
-on:
-    workflow_dispatch:
+# on:
+#     workflow_dispatch:
 
-  #  push:
-  #    branches:
-  #      - DevSecOps-Dali
+#   #  push:
+#   #    branches:
+#   #      - DevSecOps-Dali
 
-jobs:
-  nikto-scan:
-    name: 🌐 Nikto Web Scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 5  # Timeout global
+# jobs:
+#   nikto-scan:
+#     name: 🌐 Nikto Web Scan
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 5  # Timeout global
     
-    steps:
-      - name: 🔧 Install Nikto
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y nikto
-          nikto -Version
+#     steps:
+#       - name: 🔧 Install Nikto
+#         run: |
+#           sudo apt-get update
+#           sudo apt-get install -y nikto
+#           nikto -Version
 
-      - name: 🔍 Fast Security Scan
-        run: |
-          timeout 180s nikto \
-            -h https://dali.lebondeveloppeur.net \
-            -p 443 \
-            -Tuning 1 \
-            -timeout 2 \
-            -no404 \
-            -Format html \
-            -output nikto-report.html || echo "Scan completed or timed out"
+#       - name: 🔍 Fast Security Scan
+#         run: |
+#           timeout 180s nikto \
+#             -h https://dali.lebondeveloppeur.net \
+#             -p 443 \
+#             -Tuning 1 \
+#             -timeout 2 \
+#             -no404 \
+#             -Format html \
+#             -output nikto-report.html || echo "Scan completed or timed out"
 
-      - name: 📤 Upload Results
-        uses: actions/upload-artifact@v4
-        with:
-          name: nikto-scan
-          path: nikto-report.html
+#       - name: 📤 Upload Results
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: nikto-scan
+#           path: nikto-report.html
