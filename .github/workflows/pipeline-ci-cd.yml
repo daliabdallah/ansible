@@ -85,7 +85,7 @@ jobs:
 #            frontend/reports
 
   trivy-image-security-scan:
-    run-on: ubuntu-last
+    runs-on: ubuntu-latest
     needs: sonarqube
     steps:
       - name: Checkout Code
