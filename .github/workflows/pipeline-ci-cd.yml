@@ -33,6 +33,9 @@ jobs:
     steps:
       - name: Clone Source Code
         uses: actions/checkout@v4
+        with:
+         # Disabling shallow clones is recommended for improving the relevancy of reporting
+          fetch-depth: 0
            
       - name: Set up Node.js
         uses: actions/setup-node@v3
@@ -41,11 +44,10 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-        
-      - name: SonarQube Scan
-        with:
-         # Disabling shallow clones is recommended for improving the relevancy of reporting
-        fetch-depth: 0
+        # |
+        # cd backend
+        # npm install
+        # # npm test --coverage   # optional if you want code coverage reports
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@master
         env:
