@@ -90,27 +90,19 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-      - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y curl
-      
-      - name: Download and install Trivy
-        run: |
-          curl -sSL https://github.com/aquasecurity/trivy/releases/download/v0.29.0/trivy_0.29.0_Linux-64bit.tar.gz -o trivy.tar.gz
-          tar xzvf trivy.tar.gz
-          sudo mv trivy /usr/local/bin/
-          trivy --version
-      
-      - name: Run Trivy Docker image vulnerability scan
-        run: |
-          docker build -t ${{ env.IMAGE_NAME }} ./backend
+
+      - name: build  Docker image for vulnerability scan
+        run: docker build -t ${{ env.IMAGE_NAME }} ./backend
 #          trivy image ${{ env.IMAGE_NAME }}
+
       - name: Run Trivy Scan
-        run: trivy image --format json --output trivy-report.json ${{ env.IMAGE_NAME }}
-      - uses: actions/upload-artifact@v4
+        uses: aquasecurity/trivy-action@master
         with:
-          name: trivy-report-${{ github.run_number }}
-          path: trivy-report.json
-      
+          image-ref: ${{ env.IMAGE_NAME }}
+          format: 'table'
+          exit-code: '1'  # Fail on any finding
+          severity: 'CRITICAL,HIGH'
+     
 # #=====================================================================
 # #===================STAGE 3: RUNTIME SECURITY===================================
 # #==============================SCAN & LYNIS=======================================
