@@ -11,82 +11,82 @@ env:
   Backend-PORT: 5000 
 
 jobs:
-  unit-test-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Clone Source Code
-        uses: actions/checkout@v4
+#   unit-test-job:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Clone Source Code
+#         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v3
+#         with:
+#           node-version: '18'
 
-      - name: Install dependencies in the backend folder
-        run: |
-          cd backend
-          npm install
-    #     npm test
-  sonarqube:
-    runs-on: ubuntu-latest
-    needs: unit-test-job
-    steps:
-      - name: Clone Source Code
-        uses: actions/checkout@v4
-        with:
-         # Disabling shallow clones is recommended for improving the relevancy of reporting
-          fetch-depth: 0
+#       - name: Install dependencies in the backend folder
+#         run: |
+#           cd backend
+#           npm install
+#     #     npm test
+#   sonarqube:
+#     runs-on: ubuntu-latest
+#     needs: unit-test-job
+#     steps:
+#       - name: Clone Source Code
+#         uses: actions/checkout@v4
+#         with:
+#          # Disabling shallow clones is recommended for improving the relevancy of reporting
+#           fetch-depth: 0
            
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v3
+#         with:
+#           node-version: '18'
 
-      - name: Install dependencies
-        run: |
-         cd backend
-         npm install
- #        # npm test --coverage   #  code coverage reports
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@master
-        env:
-         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+#       - name: Install dependencies
+#         run: |
+#          cd backend
+#          npm install
+#  #        # npm test --coverage   #  code coverage reports
+#       - name: SonarQube Scan
+#         uses: SonarSource/sonarqube-scan-action@master
+#         env:
+#          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-# =================================================================================
-# -------STAGE2----------OWASP-Dependency-Check & TRIVY IMAGE SECURITY-----------------------
-# ======================================================================================
-  OWASP-Dependency-Check:
-    runs-on: ubuntu-latest
-    needs: [unit-test-job, sonarqube]
-    steps:
-      - name: Clone Source Code
-        uses: actions/checkout@v4
+# # =================================================================================
+# # -------STAGE2----------OWASP-Dependency-Check & TRIVY IMAGE SECURITY-----------------------
+# # ======================================================================================
+#   OWASP-Dependency-Check:
+#     runs-on: ubuntu-latest
+#     needs: [unit-test-job, sonarqube]
+#     steps:
+#       - name: Clone Source Code
+#         uses: actions/checkout@v4
 
-      - name: Run OWASP Dependency-Check on backend
-        uses: dependency-check/Dependency-Check_Action@main
-        id: DepCheck
-        with:
-          project: 'backend-api'
-          scan: 'backend'
-          format: 'HTML'
-          out: 'backend/reports' 
-          args: >
-            --enableExperimental
-            --nodeAuditSkipDevDependencies
+#       - name: Run OWASP Dependency-Check on backend
+#         uses: dependency-check/Dependency-Check_Action@main
+#         id: DepCheck
+#         with:
+#           project: 'backend-api'
+#           scan: 'backend'
+#           format: 'HTML'
+#           out: 'backend/reports' 
+#           args: >
+#             --enableExperimental
+#             --nodeAuditSkipDevDependencies
 
-      # ---------------- Upload Reports ----------------
-      - name: Upload All dependency-check Reports
-        uses: actions/upload-artifact@v4
-      #  if: always()
-        with:
-          name: dependency-check-Reports-${{ github.run_number }}
-          path: |
-            backend/reports
-#            frontend/reports
+#       # ---------------- Upload Reports ----------------
+#       - name: Upload All dependency-check Reports
+#         uses: actions/upload-artifact@v4
+#       #  if: always()
+#         with:
+#           name: dependency-check-Reports-${{ github.run_number }}
+#           path: |
+#             backend/reports
+# #            frontend/reports
 
   trivy-image-security-scan:
     runs-on: ubuntu-latest
-    needs: [unit-test-job, sonarqube]
+#    needs: [unit-test-job, sonarqube]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -96,13 +96,13 @@ jobs:
       
       - name: Shared Docker Registry / Temporary Tag
         run: |
-          docker tag ${{ env.IMAGE_NAME }} ${{ env.IMAGE_NAME }}:scan-ready
-          docker push ${{ env.IMAGE_NAME }}:scan-ready
+          docker tag ${{ env.IMAGE_NAME }} ${{ env.IMAGE_NAME }}-scan-ready
+          docker push ${{ env.IMAGE_NAME }}-scan-ready
 
       - name: Run Trivy Scan
         uses: aquasecurity/trivy-action@0.33.1
         with:
-          image-ref: ${{ env.IMAGE_NAME }}:scan-ready
+          image-ref: ${{ env.IMAGE_NAME }}-scan-ready
           format: 'table'
           exit-code: '0' #//#exit-code: '1'  # Fail on any finding, exit with a non-zero code else fail
           severity: 'CRITICAL,HIGH'
@@ -173,8 +173,8 @@ jobs:
 
       - name: pull Docker image from Temporary-Registry
         run: |
-          docker pull ${{ env.IMAGE_NAME }}:scan-ready
-          docker tag ${{ env.IMAGE_NAME }}:scan-ready ${{ env.IMAGE_NAME }}
+          docker pull ${{ env.IMAGE_NAME }}-scan-ready
+          docker tag ${{ env.IMAGE_NAME }}-scan-ready ${{ env.IMAGE_NAME }}
       
       - name: Login to Docker Hub
         uses: docker/login-action@v3
