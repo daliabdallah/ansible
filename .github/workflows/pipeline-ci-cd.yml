@@ -6,9 +6,9 @@ on:
       - DevSecOps-Dali
 
 env:
-  BUILD_NUMBER: ${{ github.run_number }}  # Unique build number for the pipeline run
+  BUILD_NUMBER: ${{ github.run_number }}  
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/backend-api:${{ github.run_number }}
-  PORT: 5000  # Define a configurable port.
+  PORT: 5000 
 
 jobs:
   unit-test-job:
@@ -43,11 +43,10 @@ jobs:
           node-version: '18'
 
       - name: Install dependencies
-        run: npm install
-        # |
-        # cd backend
-        # npm install
-        # # npm test --coverage   # optional if you want code coverage reports
+        run: |
+         cd backend
+         npm install
+ #        # npm test --coverage   #  code coverage reports
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@master
         env:
