@@ -11,22 +11,22 @@ env:
   PORT: 5000  # Define a configurable port.
 
 jobs:
-  # unit-test-job:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Clone Source Code
-  #       uses: actions/checkout@v4
+  unit-test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Source Code
+        uses: actions/checkout@v4
 
-  #     - name: Set up Node.js
-  #       uses: actions/setup-node@v3
-  #       with:
-  #         node-version: '18'
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
 
-  #     - name: Install dependencies in the backend folder
-  #       run: |
-  #         cd backend
-  #         npm install
-  #   #     npm test
+      - name: Install dependencies in the backend folder
+        run: |
+          cd backend
+          npm install
+    #     npm test
   sonarqube:
     runs-on: ubuntu-latest
     #needs: unit-test-job
