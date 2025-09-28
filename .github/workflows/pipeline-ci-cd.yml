@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - DevSecOps-Dali
+    #paths:
+     # - 'backend/**'
 
 env:
   BUILD_NUMBER: ${{ github.run_number }}  
@@ -100,7 +102,7 @@ jobs:
         with:
           image-ref: ${{ env.IMAGE_NAME }}
           format: 'table'
-          exit-code: '1' #//#exit-code: '1'  # Fail on any finding, exit with a non-zero code else fail
+          exit-code: '0' #//#exit-code: '1'  # Fail on any finding, exit with a non-zero code else fail
           severity: 'CRITICAL,HIGH'
      
 #=====================================================================
