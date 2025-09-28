@@ -134,7 +134,7 @@ jobs:
         if: always()
         with:
           name: nikto-report-${{ github.run_number }}
-          path: backend/reports
+          path: /tmp/nikto_backend.html
 
   lynis-scan:
     runs-on: ubuntu-latest
