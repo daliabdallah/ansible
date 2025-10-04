@@ -213,64 +213,39 @@ jobs:
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
           script: |
-            # Create Docker network if it doesn't exist
-            sudo docker network inspect lahbazi-frontend || sudo docker network create lahbazi-frontend
-
-            # Backup current image if running
-            if sudo docker ps -a --format '{{.Names}}' | grep -q 'lahbazi-frontend'; then
-              current_image=$(sudo docker inspect lahbazi-frontend --format='{{.Config.Image}}')
-              echo "Tagging current image ($current_image) as backup"
-              sudo docker tag $current_image lahbazi-frontend:backup-${{ github.run_number }}
+            # -------------------------------
+            # 1-Backup current container/image if exists
+            # -------------------------------
+            if sudo docker ps -a --format '{{.Names}}' | grep -q '^lahbazi-frontend$'; then
+                current_image=$(sudo docker inspect lahbazi-frontend --format='{{.Config.Image}}')
+                echo "Tagging current image ($current_image) as backup"
+                sudo docker tag $current_image lahbazi-frontend:backup-${{ github.run_number }}
             fi
 
-            # Pull the latest Docker image
+            # -------------------------------
+            # 2-Pull latest image from Docker Hub
+            # -------------------------------
             sudo docker pull ${{ env.IMAGE_NAME }}
 
-            # Remove the old container if it exists
-            sudo docker ps -q --filter name=lahbazi-frontend | grep -q . && sudo docker rm -f lahbazi-frontend || echo "No existing container to remove"
+            # -------------------------------
+            # 3- Remove any existing frontend container (running or stopped)
+            # -------------------------------
+            sudo docker rm -f lahbazi-frontend 2>/dev/null || echo "No existing container to remove"
 
-            # Run the new container with environment variables
-            sudo docker run -d -p ${{ env.FRONTEND_PORT }}:80 --name lahbazi-frontend --network lahbazi-frontend --env-file .env.prod --restart always ${{ env.IMAGE_NAME }}
+            # -------------------------------
+            # 4- Run new frontend container
+            # -------------------------------
+            sudo docker run -d \
+              -p ${{ env.FRONTEND_PORT }}:80 \
+              --name lahbazi-frontend \
+              --env-file .env.prod \
+              --restart always \
+              ${{ env.IMAGE_NAME }}
 
-            # Shows running containers
-            sudo docker ps
-
-            # Clean up unused images
-            #sudo docker image prune -f
-
-
-
-
-
-
-
-#            #----lynis----##
-#            echo "=== Step 7: Run Lynis audit ==="
-#            sudo /usr/local/bin/lynis_audit.sh
-#
-#            echo "=== Step 8: Display last lines of Lynis report ==="
-#            sudo tail -n 20 /var/log/lynis-report.dat
-
-  # lynis-report-job:
-  #   runs-on: ubuntu-latest
-  #   needs: deploy-job
-  #   steps:
-  #     - name: 📥 Download Lynis Report from VPS
-  #       uses: appleboy/scp-action@master
-  #       with:
-  #         host: ${{ secrets.VPS_HOST }}
-  #         username: ${{ secrets.VPS_USERNAME }}
-  #         password: ${{ secrets.VPS_PASSWORD }}
-  #         source: /var/log/lynis-report.dat
-  #         target: ./lynis-report-${{ github.run_number }}.dat
-
-  #     - name: 📤 Upload Lynis Report Artifact
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: lynis-report-${{ github.run_number }}
-  #         path: ./lynis-report-${{ github.run_number }}.dat
-
-
+            # -------------------------------
+            # 5- Verify container is running
+            # -------------------------------
+            sudo docker ps -a | grep lahbazi-frontend
 
 
 
