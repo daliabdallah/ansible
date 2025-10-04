@@ -1,16 +1,18 @@
-name: Pipeline CI/CD Backend-api
+name: Pipeline CI/CD frontend
 
 on:
   push:
     branches:
       - DevSecOps-Dali
-    #paths:
-     # - 'backend/**'
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-pipline.yml'
+    
 
 env:
   BUILD_NUMBER: ${{ github.run_number }}  
-  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/backend-api:${{ github.run_number }}
-  Backend-PORT: 5000 
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/lahbazi-frontend:${{ github.run_number }}
+  FRONTEND_PORT: 3000 
 
 jobs:
   unit-test-job:
@@ -24,9 +26,9 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install dependencies in the backend folder
+      - name: Install dependencies in the frontend folder
         run: |
-          cd backend
+          cd frontend
           npm install
     #     npm test
   sonarqube:
@@ -46,7 +48,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-         cd backend
+         cd frontend
          npm install
  #        # npm test --coverage   #  code coverage reports
       - name: SonarQube Scan
@@ -64,14 +66,14 @@ jobs:
       - name: Clone Source Code
         uses: actions/checkout@v4
 
-      - name: Run OWASP Dependency-Check on backend
+      - name: Run OWASP Dependency-Check on frontend
         uses: dependency-check/Dependency-Check_Action@main
         id: DepCheck
         with:
-          project: 'backend-api'
-          scan: 'backend'
+          project: 'frontend-app'
+          scan: 'frontend'
           format: 'HTML'
-          out: 'backend/reports-${{ github.run_number }}' 
+          out: 'frontend/reports-${{ github.run_number }}' 
           args: >
             --enableExperimental
             --nodeAuditSkipDevDependencies
@@ -83,7 +85,7 @@ jobs:
         with:
           name: dependency-check-Reports-${{ github.run_number }}
           path: |
-            backend/reports-${{ github.run_number }}
+            frontend/reports-${{ github.run_number }}
 #            frontend/reports
 
   trivy-image-security-scan:
@@ -94,11 +96,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: build  Docker image for vulnerability scan
-        run: docker build -t ${{ env.IMAGE_NAME }} ./backend
+        run: docker build -t ${{ env.IMAGE_NAME }} ./frontend
 #          trivy image ${{ env.IMAGE_NAME }}
 
       - name: Run Trivy Scan
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@0.33.1
         with:
           image-ref: ${{ env.IMAGE_NAME }}
           format: 'table'
@@ -114,19 +116,19 @@ jobs:
     steps:
       - name: Clone Source Code
         uses: actions/checkout@v4
-#      ---------------- Backend ----------------
-      - name: Start Backend API
+#      ---------------- frontend ----------------
+      - name: Start frontend APp
         run: |
-          cd backend
+          cd frontend
           npm install
           npm start &   # Run in background
-      - name: Run Nikto Scan backend
+      - name: Run Nikto Scan frontend
         run: |
-          mkdir -p backend/reports-${{ github.run_number }}
-          chmod 777 backend/reports-${{ github.run_number }}
-          docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports-${{ github.run_number }}:/tmp ghcr.io/sullo/nikto:latest \
-            -h http://host.docker.internal:${{ env.Backend-PORT }} \
-            -o /tmp/nikto_backend.html
+          mkdir -p frontend/reports-${{ github.run_number }}
+          chmod 777 frontend/reports-${{ github.run_number }}
+          docker run --rm -v ${GITHUB_WORKSPACE}/frontend/reports-${{ github.run_number }}:/tmp ghcr.io/sullo/nikto:latest \
+            -h http://host.docker.internal:${{ env.FRONTEND_PORT }} \
+            -o /tmp/nikto_frontend.html
             
 # ---------------- Upload Reports ----------------
       - name: Upload All Security Reports
@@ -134,7 +136,7 @@ jobs:
         if: always()
         with:
           name: nikto-report-${{ github.run_number }}
-          path: /tmp/nikto_backend.html
+          path: frontend/reports-${{ github.run_number }}
 
   lynis-scan:
     runs-on: ubuntu-latest
@@ -170,7 +172,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t ${{ env.IMAGE_NAME }} ./backend  # Specify backend directory for Docker build
+        run: docker build -t ${{ env.IMAGE_NAME }} ./frontend  # Specify frontend directory for Docker build
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -195,24 +197,21 @@ jobs:
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
           script: |
-            # Create Docker network if it doesn't exist
-            sudo docker network inspect backend-api-net || sudo docker network create backend-api-net
-
             # Backup current image if running
-            if sudo docker ps -a --format '{{.Names}}' | grep -q 'backend-api'; then
-              current_image=$(sudo docker inspect backend-api --format='{{.Config.Image}}')
+            if sudo docker ps -a --format '{{.Names}}' | grep -q 'lahbazi-frontend'; then
+              current_image=$(sudo docker inspect lahbazi-frontend --format='{{.Config.Image}}')
               echo "Tagging current image ($current_image) as backup"
-              sudo docker tag $current_image backend-api:backup
+              sudo docker tag $current_image lahbazi-frontend:backup-${{ github.run_number }}
             fi
 
             # Pull the latest Docker image
             sudo docker pull ${{ env.IMAGE_NAME }}
 
             # Remove the old container if it exists
-            sudo docker ps -q --filter name=backend-api | grep -q . && sudo docker rm -f backend-api || echo "No existing container to remove"
+            sudo docker ps -q --filter name=lahbazi-frontend | grep -q . && sudo docker rm -f lahbazi-frontend || echo "No existing container to remove"
 
             # Run the new container with environment variables
-            sudo docker run -d -p ${{ env.Backend-PORT }}:${{ env.Backend-PORT }} --name backend-api --network backend-api-net --env-file .env.prod --restart always ${{ env.IMAGE_NAME }}
+            sudo docker run -d -p ${{ env.FRONTEND_PORT }}:80 --name lahbazi-frontend  --restart always ${{ env.IMAGE_NAME }}
 
             # Shows running containers
             sudo docker ps
