@@ -134,7 +134,7 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
             <div className="md:w-1/2">
               <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                Trouvez la maison parfaite pour votre famille
+                Trouvez la maison parfaite pour votre famille.
               </h2>
               <p className="text-gray-600 mb-6">
                 Que vous souhaitiez acheter une nouvelle maison, chercher un appartement confortable
