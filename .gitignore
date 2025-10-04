@@ -34,10 +34,6 @@ backend/build/
 *.bak
 *.tmp
 
-# Ignore devops-scripts/roles/ directory
-devops-scripts/provision/roles
-
-devops-scripts/.github/workflows
 
 init-mongo.js
 frontend/Dockerfile.txt
