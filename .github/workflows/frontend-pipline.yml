@@ -23,7 +23,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
 
       - name: Set up Node.js
         uses: actions/setup-node@v3
@@ -44,8 +43,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
-
            
       - name: Set up Node.js
         uses: actions/setup-node@v3
@@ -74,7 +71,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
 
       - name: Run OWASP Dependency-Check on frontend
         uses: dependency-check/Dependency-Check_Action@main
@@ -107,7 +103,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
 
       - name: build  Docker image for vulnerability scan
         run: docker build -t ${{ env.IMAGE_NAME }} ./frontend
@@ -133,7 +128,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
         
 #      ---------------- frontend ----------------
       - name: Start frontend APp
@@ -192,7 +186,6 @@ jobs:
         with:
           fetch-depth: 0       # Important for SonarQube and rebasing
           ref: DevSecOps-Dali  # Checkout the correct branch
-          submodules: true     # Only if you have git submodules
 
       - name: Build Docker image
         run: docker build -t ${{ env.IMAGE_NAME }} ./frontend  # Specify frontend directory for Docker build
