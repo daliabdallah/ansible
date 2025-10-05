@@ -126,7 +126,7 @@ jobs:
           mkdir -p backend/reports-${{ github.run_number }}
           chmod 777 backend/reports-${{ github.run_number }}
           docker run --rm -v ${GITHUB_WORKSPACE}/backend/reports-${{ github.run_number }}:/tmp ghcr.io/sullo/nikto:latest \
-            -h http://host.docker.internal:${{ env.Backend-PORT }} \
+            -h http://localhost:${{ env.Backend-PORT }} \
             -o /tmp/nikto_backend.html
             
 # ---------------- Upload Reports ----------------

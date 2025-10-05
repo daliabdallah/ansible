@@ -34,30 +34,30 @@ jobs:
 #           cd frontend
 #           npm install
 #     #     npm test
-#   sonarqube:
-#     runs-on: ubuntu-latest
-#     needs: unit-test-job
-#     steps:
-#       - name: Clone Source Code
-#         uses: actions/checkout@v4
-#         with:
-#           fetch-depth: 0       # Important for SonarQube and rebasing
-#           ref: DevSecOps-Dali  # Checkout the correct branch
+  sonarqube:
+    runs-on: ubuntu-latest
+    # needs: unit-test-job
+    steps:
+      - name: Clone Source Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # Important for SonarQube and rebasing
+          ref: DevSecOps-Dali  # Checkout the correct branch
            
-#       - name: Set up Node.js
-#         uses: actions/setup-node@v3
-#         with:
-#           node-version: '18'
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
 
-#       - name: Install dependencies
-#         run: |
-#          cd frontend
-#          npm install
-#  #        # npm test --coverage   #  code coverage reports
-#       - name: SonarQube Scan
-#         uses: SonarSource/sonarqube-scan-action@master
-#         env:
-#          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Install dependencies
+        run: |
+         cd frontend
+         npm install
+ #        # npm test --coverage   #  code coverage reports
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@master
+        env:
+         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
 # # =================================================================================
 # # -------STAGE2----------OWASP-Dependency-Check & TRIVY IMAGE SECURITY-----------------------
@@ -177,90 +177,90 @@ jobs:
 # =============================================================================
 # =========STAGE 4: BUILD & Push======================
 # =============================================================================
-  build-and-push-job:
-    runs-on: ubuntu-latest
-  #  needs: RUNTIME-SCAN-job
-    steps:
-      - name: Clone Source Code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0       # Important for SonarQube and rebasing
-          ref: DevSecOps-Dali  # Checkout the correct branch
+  # build-and-push-job:
+  #   runs-on: ubuntu-latest
+  # #  needs: RUNTIME-SCAN-job
+  #   steps:
+  #     - name: Clone Source Code
+  #       uses: actions/checkout@v4
+  #       with:
+  #         fetch-depth: 0       # Important for SonarQube and rebasing
+  #         ref: DevSecOps-Dali  # Checkout the correct branch
 
-      - name: Build Docker image
-        run: docker build -t ${{ env.IMAGE_NAME }} ./frontend  # Specify frontend directory for Docker build
+  #     - name: Build Docker image
+  #       run: docker build -t ${{ env.IMAGE_NAME }} ./frontend  # Specify frontend directory for Docker build
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+  #     - name: Login to Docker Hub
+  #       uses: docker/login-action@v3
+  #       with:
+  #         username: ${{ secrets.DOCKERHUB_USERNAME }}
+  #         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Push Docker image
-        run: docker push ${{ env.IMAGE_NAME }}
+  #     - name: Push Docker image
+  #       run: docker push ${{ env.IMAGE_NAME }}
 
 # =============================================================================
 # =========STAGE 5: DEPLOY======================
 # =============================================================================
-  deploy-job:
-    runs-on: ubuntu-latest
-    needs: build-and-push-job
-    steps:
-      - name: Connect to the VPS using SSH
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          script: |
-            echo "=== FRONTEND DEPLOY START ==="
+  # deploy-job:
+  #   runs-on: ubuntu-latest
+  #   needs: build-and-push-job
+  #   steps:
+  #     - name: Connect to the VPS using SSH
+  #       uses: appleboy/ssh-action@master
+  #       with:
+  #         host: ${{ secrets.VPS_HOST }}
+  #         username: ${{ secrets.VPS_USERNAME }}
+  #         password: ${{ secrets.VPS_PASSWORD }}
+  #         script: |
+  #           echo "=== FRONTEND DEPLOY START ==="
 
-            # -------------------------------
-            # Stop and remove any existing container using the frontend port
-            # -------------------------------
-            existing=$(sudo docker ps -q --filter "name=lahbazi-frontend")
-            if [ -n "$existing" ]; then
-              echo "Stopping and removing existing frontend container..."
-              sudo docker rm -f $existing
-            fi
+  #           # -------------------------------
+  #           # Stop and remove any existing container using the frontend port
+  #           # -------------------------------
+  #           existing=$(sudo docker ps -q --filter "name=lahbazi-frontend")
+  #           if [ -n "$existing" ]; then
+  #             echo "Stopping and removing existing frontend container..."
+  #             sudo docker rm -f $existing
+  #           fi
 
-            # Also check if port 3000 is in use by another container
-            port_used=$(sudo lsof -i :${{ env.FRONTEND_PORT }} -t)
-            if [ -n "$port_used" ]; then
-              echo "Port ${{ env.FRONTEND_PORT }} is in use, killing container..."
-              sudo docker rm -f $port_used || echo "Could not remove container using port ${{ env.FRONTEND_PORT }}"
-            fi
+  #           # Also check if port 3000 is in use by another container
+  #           port_used=$(sudo lsof -i :${{ env.FRONTEND_PORT }} -t)
+  #           if [ -n "$port_used" ]; then
+  #             echo "Port ${{ env.FRONTEND_PORT }} is in use, killing container..."
+  #             sudo docker rm -f $port_used || echo "Could not remove container using port ${{ env.FRONTEND_PORT }}"
+  #           fi
 
-            # -------------------------------
-            # Pull latest image
-            # -------------------------------
-            echo "Pulling latest frontend image..."
-            sudo docker pull ${{ env.IMAGE_NAME }}
+  #           # -------------------------------
+  #           # Pull latest image
+  #           # -------------------------------
+  #           echo "Pulling latest frontend image..."
+  #           sudo docker pull ${{ env.IMAGE_NAME }}
 
-            # -------------------------------
-            # Backup old image if exists
-            # -------------------------------
-            old_image=$(sudo docker inspect lahbazi-frontend --format='{{.Config.Image}}' 2>/dev/null)
-            if [ -n "$old_image" ]; then
-              echo "Tagging old image as backup..."
-              sudo docker tag $old_image lahbazi-frontend:backup-${{ github.run_number }}
-            fi
+  #           # -------------------------------
+  #           # Backup old image if exists
+  #           # -------------------------------
+  #           old_image=$(sudo docker inspect lahbazi-frontend --format='{{.Config.Image}}' 2>/dev/null)
+  #           if [ -n "$old_image" ]; then
+  #             echo "Tagging old image as backup..."
+  #             sudo docker tag $old_image lahbazi-frontend:backup-${{ github.run_number }}
+  #           fi
 
-            # -------------------------------
-            # Run new container
-            # -------------------------------
-            echo "Running new frontend container..."
-            sudo docker run -d \
-              -p ${{ env.FRONTEND_PORT }}:80 \
-              --name lahbazi-frontend \
-              --env-file .env.prod \
-              --restart always \
-              ${{ env.IMAGE_NAME }}
+  #           # -------------------------------
+  #           # Run new container
+  #           # -------------------------------
+  #           echo "Running new frontend container..."
+  #           sudo docker run -d \
+  #             -p ${{ env.FRONTEND_PORT }}:80 \
+  #             --name lahbazi-frontend \
+  #             --env-file .env.prod \
+  #             --restart always \
+  #             ${{ env.IMAGE_NAME }}
 
-            # -------------------------------
-            # Verify container is running
-            # -------------------------------
-            echo "Currently running containers:"
-            sudo docker ps -a | grep lahbazi-frontend
+  #           # -------------------------------
+  #           # Verify container is running
+  #           # -------------------------------
+  #           echo "Currently running containers:"
+  #           sudo docker ps -a | grep lahbazi-frontend
 
-            echo "=== FRONTEND DEPLOY FINISHED ==="
+  #           echo "=== FRONTEND DEPLOY FINISHED ==="
