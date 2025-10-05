@@ -6,7 +6,7 @@ on:
       - DevSecOps-Dali
     paths:
       - 'backend/**'
- #     - '.github/workflows/backend-pipline.yml'
+      - '.github/workflows/backend-pipline.yml'
  
 env:
   BUILD_NUMBER: ${{ github.run_number }}  
